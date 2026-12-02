@@ -166,7 +166,7 @@
       "title": "Central Adiposity, Systemic Inflammation, and Incident Heart Failure: A Causal Mediation Analysis From the Jackson Heart Study",
       "authors": "Szu-Han Chen, Yu-Hsuan Lee, Shao-Yuan Chuang, Marat Fudim, Chun-Wei Lee, Chi-Jung Huang, Hao-Min Cheng.",
       "venue": "Journal of the American Heart Association. 2026;15(15):e049997.",
-      "summary": "In 1,998 Jackson Heart Study participants, central adiposity and systemic inflammation—but not BMI—were associated with incident heart failure; hs-CRP mediated 26.5% of the waist circumference association and 32.4% of the waist-to-height ratio association.",
+      "summary": "In 1,998 Jackson Heart Study participants, adiposity and systemic inflammation were associated with incident heart failure; hs-CRP mediated roughly a quarter to a third of the association across weight, BMI, waist circumference, and waist-to-height ratio (eg, 26.5% for waist circumference and 32.4% for waist-to-height ratio).",
       "doi": "https://doi.org/10.1161/JAHA.126.049997",
       "tags": [
         {
@@ -318,7 +318,7 @@
       "venue": "Circulation. 2026, 153(Suppl_1):AMPTH72–AMPTH",
       "firstAuthor": true,
       "correspondingAuthor": false,
-      "summary": "In 1,998 African American adults from the Jackson Heart Study, waist-based adiposity—but not BMI—predicted incident heart failure, with systemic inflammation (hs-CRP) explaining roughly a quarter to a third of the association. Featured by AHA Newsroom and covered by Medical News Today and Medscape.",
+      "summary": "In 1,998 African American adults from the Jackson Heart Study, adiposity was associated with incident heart failure, with systemic inflammation (hs-CRP) explaining roughly a quarter to a third of the association. Featured by AHA Newsroom and covered by Medical News Today and Medscape.",
       "doi": "https://doi.org/10.1161/cir.153.suppl_1.MPTH72",
       "tags": [
         {
@@ -861,7 +861,7 @@
       },
       {
         "title": "Medical News Today: Belly fat vs. BMI as a predictor of heart failure",
-        "description": "Coverage of the Jackson Heart Study analysis showing waist-based adiposity better predicts heart failure than BMI, with inflammation as a partial mediator.",
+        "description": "Coverage of the Jackson Heart Study analysis linking adiposity to heart failure, with systemic inflammation as a partial mediator.",
         "links": [
           {
             "label": "Medical News Today",

@@ -6,7 +6,15 @@
     <description>心血管流行病學、臨床醫學、公共衛生與研究方法之間的筆記與觀察。</description>
     <language>zh-TW</language>
     <atom:link href="https://shchen0603.github.io/Personal-Website/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 23 Nov 2026 12:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 +0800</lastBuildDate>
+    <item>
+      <title>肥胖為什麼會「傷心」？發炎，可能是肥胖通往心衰竭的一段路</title>
+      <link>https://shchen0603.github.io/Personal-Website/posts/2026-12-02-adiposity-inflammation-hf.html</link>
+      <guid isPermaLink="true">https://shchen0603.github.io/Personal-Website/posts/2026-12-02-adiposity-inflammation-hf.html</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0800</pubDate>
+      <category>健康與預防</category>
+      <description>肥胖會增加心衰竭風險，但中間經過哪些路？我們分析近兩千位社區成人、追蹤近七年，發現系統性發炎（hs-CRP）約可解釋肥胖與心衰竭關聯的四分之一到三分之一。這是理解機轉、尋找治療標的的線索，但還不是因果的證明。</description>
+    </item>
     <item>
       <title>流行病學方法教學 07 | Hazard Ratio 是什麼？為什麼它不是單純的風險比例？</title>
       <link>https://shchen0603.github.io/Personal-Website/posts/2026-11-23-07-hazard-ratio.html</link>

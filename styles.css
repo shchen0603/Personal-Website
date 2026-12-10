@@ -3202,6 +3202,30 @@ main {
   }
 }
 
+/* Compact variant: a single row of four clips on wide screens */
+@media (min-width: 1100px) {
+  .highlight-grid.highlight-grid-compact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+  .highlight-grid-compact .video-play {
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+  }
+  .highlight-grid-compact .video-play::after {
+    border-width: 10px 0 10px 17px;
+  }
+  .highlight-grid-compact .highlight-item h3 {
+    font-size: 1.02rem;
+  }
+}
+
+.highlight-more {
+  width: min(1120px, 100%);
+  margin: 1.8rem auto 0;
+}
+
 @media (max-width: 480px) {
   .video-play {
     width: 60px;
@@ -3239,6 +3263,17 @@ main {
 
 @media (max-width: 620px) {
   .focus-grid.audience-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Three audience cards: one row on desktop, one column below that */
+.focus-grid.audience-grid.audience-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 860px) {
+  .focus-grid.audience-grid.audience-grid-3 {
     grid-template-columns: 1fr;
   }
 }

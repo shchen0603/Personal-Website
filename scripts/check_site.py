@@ -25,7 +25,6 @@ BASE_PAGES = [
     "blog.html",
     "contact.html",
     "talks/2026-12-ckhs/index.html",
-    "speaking/high-school.html",
     "speaking/medical-students.html",
     "speaking/academic.html",
     "speaking/media.html",
@@ -80,7 +79,6 @@ PUBLICATION_CATEGORY_OPTIONS = [
 PUBLICATION_SELF_NAME_PATTERN = re.compile(r"\b(Szu[- ]?Han\s+Chen)\b", re.I)
 INTENTIONAL_NOINDEX_PAGES = {
     "404.html",
-    "speaking/high-school-onepage.html",
     "activity.html",
     "admin.html",
     "post.html",

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-labelledby="t d" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',sans-serif">
+<title id="t">八位受試者的追蹤時間線</title><desc id="d">八位受試者從第0個月開始追蹤，最長12個月。四人分別在第2、5、8、10個月發生事件（實心圓），兩人在第3與第6個月失去追蹤，兩人追蹤到第12個月研究結束仍未發生事件（空心圓，代表 censored）。每個事件時間點標出當時的 risk set 人數與事件數。</desc>
+<rect width="760" height="430" rx="12" fill="#fbfcf8"/>
+<text x="24.0" y="34.0" font-size="17" fill="#17201f" text-anchor="start" font-weight="700">八個人、四個事件、四個 censoring：K-M 只在事件發生時重新計算</text>
+<line x1="225.0" y1="64.0" x2="225.0" y2="332.0" stroke="#c6922e" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="4 4"/>
+<text x="225.0" y="58.0" font-size="12" fill="#c6922e" text-anchor="middle" font-weight="700">n=8，d=1</text>
+<line x1="367.5" y1="64.0" x2="367.5" y2="332.0" stroke="#c6922e" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="4 4"/>
+<text x="367.5" y="58.0" font-size="12" fill="#c6922e" text-anchor="middle" font-weight="700">n=6，d=1</text>
+<line x1="510.0" y1="64.0" x2="510.0" y2="332.0" stroke="#c6922e" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="4 4"/>
+<text x="510.0" y="58.0" font-size="12" fill="#c6922e" text-anchor="middle" font-weight="700">n=4，d=1</text>
+<line x1="605.0" y1="64.0" x2="605.0" y2="332.0" stroke="#c6922e" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="4 4"/>
+<text x="605.0" y="58.0" font-size="12" fill="#c6922e" text-anchor="middle" font-weight="700">n=3，d=1</text>
+<text x="116.0" y="92.0" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">受試者 1（對照）</text>
+<line x1="130.0" y1="88.0" x2="225.0" y2="88.0" stroke="#5c6762" stroke-width="3" stroke-linecap="round"/>
+<circle cx="225.0" cy="88.0" r="6" fill="#5c6762" stroke="#fbfcf8" stroke-width="2"/>
+<text x="116.0" y="126.0" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">受試者 2（對照）</text>
+<line x1="130.0" y1="122.0" x2="272.5" y2="122.0" stroke="#5c6762" stroke-width="3" stroke-linecap="round"/>
+<circle cx="272.5" cy="122.0" r="5.5" fill="#fbfcf8" stroke="#5c6762" stroke-width="2.5"/>
+<text x="116.0" y="160.0" font-size="12" fill="#0b6f69" text-anchor="end" font-weight="400">受試者 3（治療）</text>
+<line x1="130.0" y1="156.0" x2="367.5" y2="156.0" stroke="#0b6f69" stroke-width="3" stroke-linecap="round"/>
+<circle cx="367.5" cy="156.0" r="6" fill="#0b6f69" stroke="#fbfcf8" stroke-width="2"/>
+<text x="116.0" y="194.0" font-size="12" fill="#0b6f69" text-anchor="end" font-weight="400">受試者 4（治療）</text>
+<line x1="130.0" y1="190.0" x2="415.0" y2="190.0" stroke="#0b6f69" stroke-width="3" stroke-linecap="round"/>
+<circle cx="415.0" cy="190.0" r="5.5" fill="#fbfcf8" stroke="#0b6f69" stroke-width="2.5"/>
+<text x="116.0" y="228.0" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">受試者 5（對照）</text>
+<line x1="130.0" y1="224.0" x2="510.0" y2="224.0" stroke="#5c6762" stroke-width="3" stroke-linecap="round"/>
+<circle cx="510.0" cy="224.0" r="6" fill="#5c6762" stroke="#fbfcf8" stroke-width="2"/>
+<text x="116.0" y="262.0" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">受試者 6（對照）</text>
+<line x1="130.0" y1="258.0" x2="605.0" y2="258.0" stroke="#5c6762" stroke-width="3" stroke-linecap="round"/>
+<circle cx="605.0" cy="258.0" r="6" fill="#5c6762" stroke="#fbfcf8" stroke-width="2"/>
+<text x="116.0" y="296.0" font-size="12" fill="#0b6f69" text-anchor="end" font-weight="400">受試者 7（治療）</text>
+<line x1="130.0" y1="292.0" x2="700.0" y2="292.0" stroke="#0b6f69" stroke-width="3" stroke-linecap="round"/>
+<circle cx="700.0" cy="292.0" r="5.5" fill="#fbfcf8" stroke="#0b6f69" stroke-width="2.5"/>
+<text x="116.0" y="330.0" font-size="12" fill="#0b6f69" text-anchor="end" font-weight="400">受試者 8（治療）</text>
+<line x1="130.0" y1="326.0" x2="700.0" y2="326.0" stroke="#0b6f69" stroke-width="3" stroke-linecap="round"/>
+<circle cx="700.0" cy="326.0" r="5.5" fill="#fbfcf8" stroke="#0b6f69" stroke-width="2.5"/>
+<line x1="130.0" y1="350.0" x2="700.0" y2="350.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<line x1="130.0" y1="350.0" x2="130.0" y2="355.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="130.0" y="370.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">0</text>
+<line x1="225.0" y1="350.0" x2="225.0" y2="355.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="225.0" y="370.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">2</text>
+<line x1="320.0" y1="350.0" x2="320.0" y2="355.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="320.0" y="370.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">4</text>
+<line x1="415.0" y1="350.0" x2="415.0" y2="355.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="415.0" y="370.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">6</text>
+<line x1="510.0" y1="350.0" x2="510.0" y2="355.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="510.0" y="370.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">8</text>
+<line x1="605.0" y1="350.0" x2="605.0" y2="355.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="605.0" y="370.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">10</text>
+<line x1="700.0" y1="350.0" x2="700.0" y2="355.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="700.0" y="370.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">12</text>
+<text x="415.0" y="390.0" font-size="13" fill="#5c6762" text-anchor="middle" font-weight="400">追蹤時間（月）</text>
+<circle cx="150.0" cy="412.0" r="6" fill="#5c6762" stroke="#fbfcf8" stroke-width="2"/>
+<text x="162.0" y="416.0" font-size="12" fill="#5c6762" text-anchor="start" font-weight="400">事件</text>
+<circle cx="220.0" cy="412.0" r="5.5" fill="#fbfcf8" stroke="#5c6762" stroke-width="2.5"/>
+<text x="232.0" y="416.0" font-size="12" fill="#5c6762" text-anchor="start" font-weight="400">censored（失去追蹤或研究結束）</text>
+<text x="740.0" y="416.0" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">灰色：對照組；綠色：治療組（供後文 Cox 例子使用）</text>
+</svg>

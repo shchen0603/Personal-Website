@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="760" height="500" role="img" aria-labelledby="t d" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',sans-serif">
+<title id="t">ISCHEMIA 試驗主要複合終點的累積事件率</title><desc id="d">依 ISCHEMIA 原文 Table 2 的時間點數據重繪。侵入性策略組在6個月時累積事件率5.3%，保守策略組3.4%，侵入組較高；兩條曲線在第1到2年之間交叉；5年時侵入組16.4%、保守組18.2%，侵入組較低，差距負1.8個百分點，95%信賴區間負4.7到1.0。Cox 模型的 HR 為0.93，但比例風險假設不成立。圖下方列出 number at risk。</desc>
+<rect width="760" height="500" rx="12" fill="#fbfcf8"/>
+<text x="24.0" y="34.0" font-size="17" fill="#17201f" text-anchor="start" font-weight="700">ISCHEMIA：前期侵入組事件較多，後期較少，曲線交叉</text>
+<line x1="110.0" y1="340.0" x2="610.0" y2="340.0" stroke="#e3e8e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="100.0" y="344.0" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">0%</text>
+<line x1="110.0" y1="271.5" x2="610.0" y2="271.5" stroke="#e3e8e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="100.0" y="275.5" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">5%</text>
+<line x1="110.0" y1="203.0" x2="610.0" y2="203.0" stroke="#e3e8e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="100.0" y="207.0" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">10%</text>
+<line x1="110.0" y1="134.5" x2="610.0" y2="134.5" stroke="#e3e8e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="100.0" y="138.5" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">15%</text>
+<line x1="110.0" y1="66.0" x2="610.0" y2="66.0" stroke="#e3e8e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="100.0" y="70.0" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">20%</text>
+<line x1="110.0" y1="340.0" x2="610.0" y2="340.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<line x1="110.0" y1="66.0" x2="110.0" y2="340.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<line x1="110.0" y1="340.0" x2="110.0" y2="345.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="110.0" y="360.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">0</text>
+<line x1="210.0" y1="340.0" x2="210.0" y2="345.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="210.0" y="360.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">1</text>
+<line x1="310.0" y1="340.0" x2="310.0" y2="345.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="310.0" y="360.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">2</text>
+<line x1="410.0" y1="340.0" x2="410.0" y2="345.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="410.0" y="360.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">3</text>
+<line x1="510.0" y1="340.0" x2="510.0" y2="345.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="510.0" y="360.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">4</text>
+<line x1="610.0" y1="340.0" x2="610.0" y2="345.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="610.0" y="360.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">5</text>
+<text x="360.0" y="380.0" font-size="13" fill="#5c6762" text-anchor="middle" font-weight="400">隨機分派後年數</text>
+<text x="34.0" y="195.0" font-size="13" fill="#5c6762" text-anchor="middle" font-weight="400">累積</text>
+<text x="34.0" y="213.0" font-size="13" fill="#5c6762" text-anchor="middle" font-weight="400">事件率</text>
+<path d="M110.0,340.0 L160.0,293.4 L210.0,266.0 L310.0,209.8 L410.0,166.0 L510.0,127.7 L610.0,90.7" fill="none" stroke="#c6922e" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="160.0" cy="293.4" r="4.5" fill="#c6922e" stroke="#fbfcf8" stroke-width="2"/>
+<circle cx="210.0" cy="266.0" r="4.5" fill="#c6922e" stroke="#fbfcf8" stroke-width="2"/>
+<circle cx="310.0" cy="209.8" r="4.5" fill="#c6922e" stroke="#fbfcf8" stroke-width="2"/>
+<circle cx="410.0" cy="166.0" r="4.5" fill="#c6922e" stroke="#fbfcf8" stroke-width="2"/>
+<circle cx="510.0" cy="127.7" r="4.5" fill="#c6922e" stroke="#fbfcf8" stroke-width="2"/>
+<circle cx="610.0" cy="90.7" r="4.5" fill="#c6922e" stroke="#fbfcf8" stroke-width="2"/>
+<path d="M110.0,340.0 L160.0,267.4 L210.0,244.1 L310.0,216.7 L410.0,185.2 L510.0,157.8 L610.0,115.3" fill="none" stroke="#0b6f69" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="160.0" cy="267.4" r="4.5" fill="#0b6f69" stroke="#fbfcf8" stroke-width="2"/>
+<circle cx="210.0" cy="244.1" r="4.5" fill="#0b6f69" stroke="#fbfcf8" stroke-width="2"/>
+<circle cx="310.0" cy="216.7" r="4.5" fill="#0b6f69" stroke="#fbfcf8" stroke-width="2"/>
+<circle cx="410.0" cy="185.2" r="4.5" fill="#0b6f69" stroke="#fbfcf8" stroke-width="2"/>
+<circle cx="510.0" cy="157.8" r="4.5" fill="#0b6f69" stroke="#fbfcf8" stroke-width="2"/>
+<circle cx="610.0" cy="115.3" r="4.5" fill="#0b6f69" stroke="#fbfcf8" stroke-width="2"/>
+<text x="620.0" y="94.7" font-size="13" fill="#c6922e" text-anchor="start" font-weight="700">保守 18.2%</text>
+<text x="620.0" y="123.3" font-size="13" fill="#0b6f69" text-anchor="start" font-weight="700">侵入 16.4%</text>
+<text x="154.0" y="257.4" font-size="12" fill="#0b6f69" text-anchor="end" font-weight="700">侵入 5.3%</text>
+<text x="168.0" y="311.4" font-size="12" fill="#c6922e" text-anchor="start" font-weight="700">保守 3.4%</text>
+<rect x="126.0" y="72.0" width="300.0" height="74.0" rx="8" fill="#ffffff" fill-opacity="0.9" stroke="#e3e8e2"/>
+<text x="138.0" y="94.0" font-size="12" fill="#17201f" text-anchor="start" font-weight="400">6 個月差距：+1.9 個百分點（侵入組較高）</text>
+<text x="138.0" y="114.0" font-size="12" fill="#17201f" text-anchor="start" font-weight="400">5 年差距：−1.8 個百分點（95% CI −4.7 至 1.0）</text>
+<text x="138.0" y="134.0" font-size="12" fill="#17201f" text-anchor="start" font-weight="700">Cox HR 0.93（0.80–1.08），但 PH 檢定 P&lt;0.001</text>
+<text x="24.0" y="410.0" font-size="12" fill="#17201f" text-anchor="start" font-weight="700">Number at risk</text>
+<text x="24.0" y="432.0" font-size="12" fill="#c6922e" text-anchor="start" font-weight="700">保守</text>
+<text x="24.0" y="452.0" font-size="12" fill="#0b6f69" text-anchor="start" font-weight="700">侵入</text>
+<text x="110.0" y="432.0" font-size="12" fill="#17201f" text-anchor="middle" font-weight="400">2,591</text>
+<text x="110.0" y="452.0" font-size="12" fill="#17201f" text-anchor="middle" font-weight="400">2,588</text>
+<text x="210.0" y="432.0" font-size="12" fill="#17201f" text-anchor="middle" font-weight="400">2,431</text>
+<text x="210.0" y="452.0" font-size="12" fill="#17201f" text-anchor="middle" font-weight="400">2,364</text>
+<text x="310.0" y="432.0" font-size="12" fill="#17201f" text-anchor="middle" font-weight="400">1,907</text>
+<text x="310.0" y="452.0" font-size="12" fill="#17201f" text-anchor="middle" font-weight="400">1,908</text>
+<text x="410.0" y="432.0" font-size="12" fill="#17201f" text-anchor="middle" font-weight="400">1,300</text>
+<text x="410.0" y="452.0" font-size="12" fill="#17201f" text-anchor="middle" font-weight="400">1,291</text>
+<text x="510.0" y="432.0" font-size="12" fill="#17201f" text-anchor="middle" font-weight="400">733</text>
+<text x="510.0" y="452.0" font-size="12" fill="#17201f" text-anchor="middle" font-weight="400">730</text>
+<text x="610.0" y="432.0" font-size="12" fill="#17201f" text-anchor="middle" font-weight="400">293</text>
+<text x="610.0" y="452.0" font-size="12" fill="#17201f" text-anchor="middle" font-weight="400">271</text>
+<text x="24.0" y="482.0" font-size="12" fill="#5c6762" text-anchor="start" font-weight="400">依原文 Table 2 各時間點數值與 Figure 2 的 number at risk 重繪；點與點之間以直線相連，並非原始曲線。</text>
+</svg>

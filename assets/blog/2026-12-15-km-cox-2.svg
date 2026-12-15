@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img" aria-labelledby="t d" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei','Inter',sans-serif">
+<title id="t">由八人資料算出的 Kaplan-Meier 曲線</title><desc id="d">階梯狀的 Kaplan-Meier 存活曲線：從100%開始，在第2個月降到87.5%，第5個月降到72.9%，第8個月降到54.7%，第10個月降到36.5%。第3、6、12個月的小直線代表 censoring。存活率第一次降到50%以下的時間是第10個月，也就是中位存活時間。如果直接用「4個事件除以8人」計算，會得到50%仍存活，高估了存活率。圖下方列出第0、3、6、9、12個月的 number at risk：8、7、5、3、2。</desc>
+<rect width="760" height="470" rx="12" fill="#fbfcf8"/>
+<text x="24.0" y="34.0" font-size="17" fill="#17201f" text-anchor="start" font-weight="700">K-M 曲線怎麼讀：階梯、tick mark、中位數與 number at risk</text>
+<line x1="150.0" y1="330.0" x2="710.0" y2="330.0" stroke="#e3e8e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="140.0" y="334.0" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">0%</text>
+<line x1="150.0" y1="263.5" x2="710.0" y2="263.5" stroke="#e3e8e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="140.0" y="267.5" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">25%</text>
+<line x1="150.0" y1="197.0" x2="710.0" y2="197.0" stroke="#e3e8e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="140.0" y="201.0" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">50%</text>
+<line x1="150.0" y1="130.5" x2="710.0" y2="130.5" stroke="#e3e8e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="140.0" y="134.5" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">75%</text>
+<line x1="150.0" y1="64.0" x2="710.0" y2="64.0" stroke="#e3e8e2" stroke-width="1" stroke-linecap="butt"/>
+<text x="140.0" y="68.0" font-size="12" fill="#5c6762" text-anchor="end" font-weight="400">100%</text>
+<line x1="150.0" y1="330.0" x2="710.0" y2="330.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<line x1="150.0" y1="64.0" x2="150.0" y2="330.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<line x1="150.0" y1="330.0" x2="150.0" y2="335.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="150.0" y="350.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">0</text>
+<line x1="290.0" y1="330.0" x2="290.0" y2="335.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="290.0" y="350.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">3</text>
+<line x1="430.0" y1="330.0" x2="430.0" y2="335.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="430.0" y="350.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">6</text>
+<line x1="570.0" y1="330.0" x2="570.0" y2="335.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="570.0" y="350.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">9</text>
+<line x1="710.0" y1="330.0" x2="710.0" y2="335.0" stroke="#17201f" stroke-width="1.2" stroke-linecap="butt"/>
+<text x="710.0" y="350.0" font-size="12" fill="#5c6762" text-anchor="middle" font-weight="400">12</text>
+<text x="430.0" y="370.0" font-size="13" fill="#5c6762" text-anchor="middle" font-weight="400">追蹤時間（月）</text>
+<text x="58.0" y="189.0" font-size="13" fill="#5c6762" text-anchor="middle" font-weight="400">存活比例</text>
+<text x="58.0" y="207.0" font-size="13" fill="#5c6762" text-anchor="middle" font-weight="400" font-style="italic">S(t)</text>
+<line x1="150.0" y1="197.0" x2="710.0" y2="197.0" stroke="#a9b3ae" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="6 5"/>
+<path d="M150.0,64.0 H243.3 V97.2 H383.3 V136.0 H523.3 V184.5 H616.7 V233.0 H710.0" fill="none" stroke="#0b6f69" stroke-width="3" stroke-linejoin="round"/>
+<line x1="290.0" y1="89.2" x2="290.0" y2="105.2" stroke="#0b6f69" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="430.0" y1="128.0" x2="430.0" y2="144.0" stroke="#0b6f69" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="710.0" y1="225.0" x2="710.0" y2="241.0" stroke="#0b6f69" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="616.7" y1="197.0" x2="616.7" y2="330.0" stroke="#c6922e" stroke-width="1.8" stroke-linecap="butt" stroke-dasharray="4 4"/>
+<circle cx="616.7" cy="197.0" r="5" fill="#c6922e" stroke="#fbfcf8" stroke-width="2"/>
+<text x="624.7" y="320.0" font-size="12" fill="#c6922e" text-anchor="start" font-weight="700">中位存活時間 = 10 個月</text>
+<text x="249.3" y="89.2" font-size="12" fill="#0b6f69" text-anchor="start" font-weight="700">87.5%</text>
+<text x="389.3" y="128.0" font-size="12" fill="#0b6f69" text-anchor="start" font-weight="700">72.9%</text>
+<text x="529.3" y="176.5" font-size="12" fill="#0b6f69" text-anchor="start" font-weight="700">54.7%</text>
+<text x="622.7" y="225.0" font-size="12" fill="#0b6f69" text-anchor="start" font-weight="700">36.5%</text>
+<text x="158.0" y="189.0" font-size="12" fill="#5c6762" text-anchor="start" font-weight="400">灰色虛線：直接算 4/8 = 50% 仍存活（太樂觀）</text>
+<text x="296.0" y="119.2" font-size="12" fill="#0b6f69" text-anchor="start" font-weight="400">tick = censored</text>
+<text x="24.0" y="396.0" font-size="12" fill="#17201f" text-anchor="start" font-weight="700">Number at risk</text>
+<text x="150.0" y="418.0" font-size="13" fill="#17201f" text-anchor="middle" font-weight="400">8</text>
+<text x="290.0" y="418.0" font-size="13" fill="#17201f" text-anchor="middle" font-weight="400">7</text>
+<text x="430.0" y="418.0" font-size="13" fill="#17201f" text-anchor="middle" font-weight="400">5</text>
+<text x="570.0" y="418.0" font-size="13" fill="#17201f" text-anchor="middle" font-weight="400">3</text>
+<text x="710.0" y="418.0" font-size="13" fill="#17201f" text-anchor="middle" font-weight="400">2</text>
+<text x="24.0" y="450.0" font-size="12" fill="#5c6762" text-anchor="start" font-weight="400">曲線尾端只剩 2 至 3 人時，一個事件就能讓曲線掉一大階；越往右，越要看 number at risk。</text>
+</svg>

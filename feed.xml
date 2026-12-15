@@ -6,7 +6,16 @@
     <description>心血管流行病學、臨床醫學、公共衛生與研究方法之間的筆記與觀察。</description>
     <language>zh-TW</language>
     <atom:link href="https://shchen0603.github.io/Personal-Website/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 +0800</lastBuildDate>
+    <item>
+      <title>流行病學方法教學 08 | Kaplan-Meier Curve 與 Cox Model：時間到事件資料怎麼被分析？</title>
+      <link>https://shchen0603.github.io/Personal-Website/posts/2026-12-15-08-kaplan-meier-cox.html</link>
+      <guid isPermaLink="true">https://shchen0603.github.io/Personal-Website/posts/2026-12-15-08-kaplan-meier-cox.html</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 +0800</pubDate>
+      <category>流行病學方法教學</category>
+      <category>研究方法</category>
+      <description>一個 HR 不顯著，不代表兩組一樣。這篇用 8 個人的小例子手算 Kaplan-Meier 曲線、Cox 的 partial likelihood 與競爭風險下的 CIF，說明怎麼讀存活曲線、K-M 能補上 Cox 哪些盲點、它自己又有哪些限制，並用曲線交叉的 ISCHEMIA 試驗示範。</description>
+    </item>
     <item>
       <title>肥胖為什麼會「傷心」？發炎，可能是肥胖通往心衰竭的一段路</title>
       <link>https://shchen0603.github.io/Personal-Website/posts/2026-12-02-adiposity-inflammation-hf.html</link>

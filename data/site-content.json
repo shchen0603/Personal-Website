@@ -736,8 +736,15 @@
     ],
     "talks": [
       {
+        "date": "2027-01-15",
+        "dateLabel": "2027.01.15 · Upcoming",
+        "year": "2027",
+        "title": "Beyond Pooling: Advanced Tools for Systematic Reviews and Their Clinical Translation",
+        "description": "Invited Speaker, National Evidence-Based Practice Achievement Presentation and Observation Symposium, co-hosted by Taipei Veterans General Hospital and the Joint Commission of Taiwan, Taipei, Taiwan."
+      },
+      {
         "date": "2026-12-12",
-        "dateLabel": "2026.12.12 · Upcoming",
+        "dateLabel": "2026.12.12",
         "year": "2026",
         "title": "Early Potassium Response to Mineralocorticoid Receptor Antagonist Therapy and Cardiovascular Outcomes in Primary Aldosteronism: A Landmark Cohort Study",
         "description": "Invited Speaker, International Welcome Seminar 2026: Advances in Primary Aldosteronism and Low-Renin Hypertension, Taiwan Society of Aldosteronism, National Taiwan University Hospital, Taipei, Taiwan."
@@ -964,6 +971,20 @@
           {
             "period": "2026-present",
             "label": "Member of Taiwan Society of Aldosteronism (TSA)"
+          }
+        ],
+        "links": []
+      },
+      {
+        "title": "Research mentoring & leadership",
+        "memberships": [
+          {
+            "period": "2025-present",
+            "label": "Research Group Leader, supervising a team of 7–8 undergraduate/medical student mentees under Prof. Hao-Min Cheng, National Yang Ming Chiao Tung University / Taipei Veterans General Hospital"
+          },
+          {
+            "period": "2026",
+            "label": "Mentee honor: Y.-R. Chen received the Asian Excellence Award, Japanese Society of Hypertension (JSH) 2026"
           }
         ],
         "links": []

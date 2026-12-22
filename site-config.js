@@ -2,7 +2,6 @@ window.SITE_CONFIG = {
   siteOrigin: "https://shchen0603.github.io/Personal-Website",
   navItems: [
     { href: "about.html", label: "About", zh: "關於", page: "about" },
-    { href: "research.html", label: "Research", zh: "研究", page: "research" },
     { href: "publications.html", label: "Publications", zh: "著作", page: "publications" },
     { href: "speaking-media.html", label: "Speaking", zh: "演講", page: "speaking-media" },
     { href: "blog.html", label: "Blog", zh: "網誌", page: "blog" },
@@ -12,7 +11,6 @@ window.SITE_CONFIG = {
   ],
   footerLinks: [
     { href: "about.html", label: "About", zh: "關於" },
-    { href: "research.html", label: "Research", zh: "研究" },
     { href: "publications.html", label: "Publications", zh: "著作" },
     { href: "speaking-media.html", label: "Speaking & Media", zh: "演講與媒體" },
     { href: "blog.html", label: "Blog", zh: "網誌" },

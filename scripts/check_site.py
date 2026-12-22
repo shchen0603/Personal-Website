@@ -17,7 +17,6 @@ SITE_ORIGIN = "https://shchen0603.github.io/Personal-Website"
 BASE_PAGES = [
     "",
     "about.html",
-    "research.html",
     "publications.html",
     "honors.html",
     "speaking-media.html",
@@ -35,19 +34,17 @@ BLOG_FEED_PATH = "feed.xml"
 BLOG_FEED_TITLE = "陳思翰 Szu-Han Chen｜醫學證據與健康新聞解讀 Blog"
 BLOG_FEED_DESCRIPTION = "心血管流行病學、臨床醫學、公共衛生與研究方法之間的筆記與觀察。"
 BLOG_FEED_LINK_TAG = '<link rel="alternate" type="application/rss+xml" title="陳思翰 Szu-Han Chen Blog RSS" href="{href}">'
-POST_ASSET_VERSION = "20261223-redesign"
+POST_ASSET_VERSION = "20261223-v2"
 DEFAULT_OG_IMAGE = "assets/share-card.jpg"
 ARTICLE_LICENSE_URL = "https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant"
 AUTHOR_LINKEDIN_URL = "https://www.linkedin.com/in/szu-han-chen-med/"
 RELATED_POST_LIMIT = 3
 HOME_POST_LIMIT = 3
-HOME_PAPER_LIMIT = 5
+HOME_PAPER_LIMIT = 6
 HOME_POSTS_STATIC_START = "<!-- HOME POSTS STATIC START -->"
 HOME_POSTS_STATIC_END = "<!-- HOME POSTS STATIC END -->"
 HOME_PAPERS_STATIC_START = "<!-- HOME PAPERS STATIC START -->"
 HOME_PAPERS_STATIC_END = "<!-- HOME PAPERS STATIC END -->"
-RESEARCH_FEATURED_STATIC_START = "<!-- RESEARCH FEATURED STATIC START -->"
-RESEARCH_FEATURED_STATIC_END = "<!-- RESEARCH FEATURED STATIC END -->"
 HOME_JSON_LD_START = "<!-- HOME JSON-LD START -->"
 HOME_JSON_LD_END = "<!-- HOME JSON-LD END -->"
 HOME_HIGHLIGHTS_STATIC_START = "<!-- HOME HIGHLIGHTS STATIC START -->"
@@ -863,7 +860,7 @@ def build_blog_post_html(post: dict, posts: list[dict] | None = None) -> str:
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">{katex_css}
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">{katex_css}
     <link rel="stylesheet" href="../styles.css?v={POST_ASSET_VERSION}">
     {BLOG_FEED_LINK_TAG.format(href="../" + BLOG_FEED_PATH)}
     <script type="application/ld+json">{json_ld}</script>
@@ -970,7 +967,7 @@ def build_activity_html(activity: dict) -> str:
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="stylesheet" href="../styles.css?v={POST_ASSET_VERSION}">
     <script type="application/ld+json">{json_ld}</script>
     <!-- Cloudflare Web Analytics -->
@@ -1273,10 +1270,9 @@ def build_home_highlights_static_html(content: dict) -> str:
 
 
 def build_home_papers_static_html(content: dict) -> str:
-    featured = featured_publication(content)
     papers = [
         item for item in as_list(content.get("publications"))
-        if item is not featured and item.get("firstAuthor") and item.get("doi")
+        if item.get("firstAuthor") and item.get("doi")
         and publication_category(item)["slug"] == "journal-publications"
     ][:HOME_PAPER_LIMIT]
     rows = []
@@ -1383,16 +1379,6 @@ def build_about_publications_static_html(content: dict) -> str:
         ABOUT_PUBLICATIONS_STATIC_START,
         ABOUT_PUBLICATIONS_STATIC_END,
         selected_about_publications(content),
-        build_publication_item_html,
-    )
-
-
-def build_research_featured_static_html(content: dict) -> str:
-    featured = featured_publication(content)
-    return build_static_item_block(
-        RESEARCH_FEATURED_STATIC_START,
-        RESEARCH_FEATURED_STATIC_END,
-        [featured] if featured else [],
         build_publication_item_html,
     )
 
@@ -1998,16 +1984,6 @@ def generate_static_files(content: dict) -> None:
     )
     write_text("honors.html", honors_html)
 
-    research_html = read_text("research.html")
-    research_html = replace_generated_block(
-        research_html,
-        RESEARCH_FEATURED_STATIC_START,
-        RESEARCH_FEATURED_STATIC_END,
-        build_research_featured_static_html(content),
-        "research.html",
-    )
-    write_text("research.html", research_html)
-
     about_html = read_text("about.html")
     about_html = replace_generated_block(
         about_html,
@@ -2237,8 +2213,6 @@ def check_generated_files(content: dict) -> None:
         "honors.html",
     ) != honors_html:
         add_error("honors.html visible awards count is stale. Run python3 scripts/check_site.py --fix.")
-    if build_research_featured_static_html(content) not in read_text("research.html"):
-        add_error("research.html featured publication is stale. Run python3 scripts/check_site.py --fix.")
     if build_about_publications_static_html(content) not in about_html:
         add_error("about.html selected publications are stale. Run python3 scripts/check_site.py --fix.")
     if build_about_recognition_static_html(content) not in about_html:

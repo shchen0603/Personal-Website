@@ -131,10 +131,12 @@ posts/<id>.html
 
 ### 首頁與視覺樣式
 
-- 首頁「近期第一作者論文」由 `publications` 自動挑選：第一作者、期刊論文、有 DOI，最多 5 篇，不含已放在「代表研究」的那一篇。
+- 首頁「近期第一作者論文」由 `publications` 自動挑選：第一作者、期刊論文、有 DOI，最多 6 篇（手機顯示前 4 篇），也包含「代表研究」的那一篇。
 - 首頁「代表研究」的文字和森林圖寫在 `index.html`，數字取自論文 Figure 3。要換成另一篇論文時，需要手動改這一段。
 - 首頁精選（Highlights）有中文欄位 `metaZh`、`titleZh`、`descriptionZh`；沒填就顯示英文。連結的中文名稱是 `labelZh`，日期是 `dateLabelZh`。
 - 文章標題寫成「系列名 編號 | 標題」時，系列名會自動放在標題上方。文章有三個以上的 H2 時會自動產生目錄。
+- 手機版（760px 以下）首頁的順序和電腦版不同，寫在 `styles.css` 的「Phones」區塊；只想在寬螢幕顯示的句子，用 `<span class="wide-only">` 包起來。
+- 「研究」頁已併入 `about.html#research`；`research.html` 只負責把舊連結轉過去，請保留。
 - 顏色、字型、欄寬都定義在 `styles.css` 最上面的 Tokens。
 - 改了 `styles.css`、`script.js` 或 `site-config.js` 之後，要把所有頁面裡的 `?v=...` 換成新的字串，訪客才不會看到舊的快取。
 - 分享到 LINE、Facebook 的預設縮圖是 `assets/share-card.jpg`（1200×630）。

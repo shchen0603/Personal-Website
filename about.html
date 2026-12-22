@@ -27,8 +27,8 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="stylesheet" href="styles.css?v=20261223-redesign">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="styles.css?v=20261223-v2">
     <!-- Cloudflare Web Analytics -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"a8f57387064d4f27b1ba086354d6ac5f"}'></script>
     <!-- End Cloudflare Web Analytics -->
@@ -45,7 +45,7 @@
 
     <main id="main">
       <section class="page-hero compact">
-        <h1><span data-lang="zh">關於陳思翰</span><span data-lang="en">About Szu-Han Chen</span></h1>
+        <h1><span data-lang="zh">關於陳思翰</span><span data-lang="en">About <span class="phrase">Szu-Han Chen</span></span></h1>
         <p>
           <span data-lang="zh">陳思翰為國立陽明交通大學醫學系學生（MD candidate），並於哈佛大學陳曾熙公共衛生學院參與研究合作。研究聚焦心血管與營養流行病學，包括心臟衰竭、高血壓、鈉攝取與心血管代謝風險。</span><span data-lang="en">Szu-Han Chen is a medical student (MD candidate) at National Yang Ming Chiao Tung University and a research collaborator at Harvard T.H. Chan School of Public Health. His research focuses on cardiovascular and nutritional epidemiology, including heart failure, hypertension, sodium intake, and cardiometabolic risk.</span>
         </p>
@@ -68,6 +68,10 @@
               <dd><span data-lang="zh">心血管流行病學、營養流行病學、心血管代謝健康、高血壓與心臟衰竭</span><span data-lang="en">Cardiovascular epidemiology, nutritional epidemiology, cardiometabolic health, hypertension, and heart failure</span></dd>
             </div>
             <div>
+              <dt><span data-lang="zh">研究方法</span><span data-lang="en">Methods</span></dt>
+              <dd><span data-lang="zh">世代研究、存活分析、統合分析、統合迴歸、因果推論、差異中之差異、中介分析、代謝體分析</span><span data-lang="en">Cohort studies, survival analysis, meta-analysis, meta-regression, causal inference, difference-in-differences, mediation analysis, metabolomic profiling</span></dd>
+            </div>
+            <div>
               <dt><span data-lang="zh">研究者識別</span><span data-lang="en">Research IDs</span></dt>
               <dd>
                 <a href="https://orcid.org/0009-0006-4557-9097" rel="noreferrer">ORCID</a>,
@@ -86,13 +90,26 @@
             </p>
           </article>
 
-          <article class="research-block">
-            <h2><span data-lang="zh">研究焦點</span><span data-lang="en">Research focus</span></h2>
-            <p>
-              <span data-lang="zh">主要主題包括心血管代謝健康與心臟衰竭、高血壓與鈉攝取、營養暴露與代謝體學，以及健康照護與身心障礙健康公平。</span><span data-lang="en">Primary topics include cardiometabolic health and heart failure; hypertension and sodium intake; nutritional exposures and metabolomics; and health services and disability health equity.</span>
-            </p>
+          <article class="research-block" id="research">
+            <h2><span data-lang="zh">研究方向</span><span data-lang="en">Research areas</span></h2>
+            <ul class="area-list">
+              <li>
+                <h3><span data-lang="zh">心血管代謝健康與心臟衰竭</span><span data-lang="en">Cardiometabolic health and heart failure</span></h3>
+                <p><span data-lang="zh">肥胖、中央型脂肪、發炎、CKM 分期、心肌應變與心臟衰竭風險。</span><span data-lang="en">Obesity, central adiposity, inflammation, CKM staging, myocardial strain, and heart failure risk.</span></p>
+              </li>
+              <li>
+                <h3><span data-lang="zh">高血壓、鈉攝取與血管風險</span><span data-lang="en">Hypertension, sodium, and vascular risk</span></h3>
+                <p><span data-lang="zh">鹽敏感性、個人化血壓–鈉反應、夜間高血壓與血流動力學。</span><span data-lang="en">Salt sensitivity, personalized BP-sodium response, nocturnal hypertension, and hemodynamics.</span></p>
+              </li>
+              <li>
+                <h3><span data-lang="zh">營養、代謝體學與慢性病</span><span data-lang="en">Nutrition, metabolomics, and chronic disease</span></h3>
+                <p><span data-lang="zh">飲食型態、超加工食品分類、代謝體特徵與心血管代謝結局。</span><span data-lang="en">Dietary patterns, UPF subclassification, metabolomic profiling, and cardiometabolic outcomes.</span></p>
+              </li>
+              <li>
+                <h3><span data-lang="zh">健康照護與身心障礙健康公平</span><span data-lang="en">Health services and disability health equity</span></h3>
+              </li>
+            </ul>
             <div class="profile-links">
-              <a href="research.html"><span data-lang="zh">研究方向</span><span data-lang="en">Research areas</span></a>
               <a href="publications.html"><span data-lang="zh">完整著作</span><span data-lang="en">Full publications</span></a>
             </div>
           </article>
@@ -206,7 +223,7 @@
 
     <button class="back-to-top" data-back-to-top aria-label="回到頂部" title="回到頂部">↑</button>
 
-    <script src="site-config.js?v=20261223-redesign"></script>
-    <script src="script.js?v=20261223-redesign"></script>
+    <script src="site-config.js?v=20261223-v2"></script>
+    <script src="script.js?v=20261223-v2"></script>
   </body>
 </html>

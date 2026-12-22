@@ -12,7 +12,6 @@ const SITE_NAV_ITEMS = SITE_CONFIG.navItems || [
 
 const SITE_FOOTER_LINKS = SITE_CONFIG.footerLinks || [
   { href: "about.html", label: "About", zh: "關於" },
-  { href: "research.html", label: "Research", zh: "研究" },
   { href: "publications.html", label: "Publications", zh: "著作" },
   { href: "honors.html", label: "Honors", zh: "榮譽" },
   { href: "speaking-media.html", label: "Speaking & Media", zh: "演講與媒體" },
@@ -994,9 +993,20 @@ const HONORS_LOAD_MORE_RENDER_TARGETS = [
   "media-coverage",
   "honor-services"
 ];
+// These lists are shown in full on wide screens and shortened on phones.
+const PHONE_LOAD_MORE_RENDER_TARGETS = [
+  "speaking-talks",
+  "speaking-media",
+  "speaking-presentations",
+  "speaking-posters"
+];
 
 const setupHonorsLoadMore = () => {
-  HONORS_LOAD_MORE_RENDER_TARGETS.forEach((target) => {
+  const targets = window.matchMedia("(max-width: 760px)").matches
+    ? [...HONORS_LOAD_MORE_RENDER_TARGETS, ...PHONE_LOAD_MORE_RENDER_TARGETS]
+    : HONORS_LOAD_MORE_RENDER_TARGETS;
+
+  targets.forEach((target) => {
     document.querySelectorAll(`[data-render='${target}']`).forEach((container) => {
       const items = [...container.querySelectorAll(".honor-item, .media-coverage-item, .service-list-block")];
       const parent = container.parentElement;
@@ -1086,7 +1096,7 @@ const renderHomeHighlight = (highlight) => {
   `;
 };
 
-const HOME_PAPER_LIMIT = 5;
+const HOME_PAPER_LIMIT = 6;
 
 const getFeaturedPublication = (publications) =>
   publications.find((publication) => publication.featured) || publications[0];
@@ -1098,16 +1108,11 @@ const getHomeHighlights = (highlights, publications) => {
   return highlights.filter((highlight) => !highlight.href || highlight.href !== featuredUrl);
 };
 
-const getHomePapers = (publications) => {
-  const featured = getFeaturedPublication(publications);
-
-  return publications
-    .filter((publication) => publication !== featured
-      && publication.firstAuthor
-      && publication.doi
-      && getPublicationCategory(publication).slug === "journal-publications")
-    .slice(0, HOME_PAPER_LIMIT);
-};
+const getHomePapers = (publications) => publications
+  .filter((publication) => publication.firstAuthor
+    && publication.doi
+    && getPublicationCategory(publication).slug === "journal-publications")
+  .slice(0, HOME_PAPER_LIMIT);
 
 const renderHomePaper = (publication) => `
   <article class="paper-row">
@@ -1845,11 +1850,6 @@ const renderContent = (content) => {
     container.innerHTML = getPublicationGroups(publications).map(renderPublicationGroup).join("");
   });
 
-  document.querySelectorAll("[data-render='featured-publications']").forEach((container) => {
-    const featured = getFeaturedPublication(publications);
-    container.innerHTML = featured ? renderPublicationItem(featured, { interactiveTags: false }) : "";
-  });
-
   document.querySelectorAll("[data-render='about-publications']").forEach((container) => {
     container.innerHTML = publications
       .filter((publication) => getPublicationCategory(publication).slug === "journal-publications" && publication.firstAuthor)
@@ -2017,6 +2017,12 @@ const setupBlogFilters = () => {
 
   applyBlogFilters();
 };
+
+document.querySelectorAll("[data-forest-more]").forEach((button) => {
+  button.addEventListener("click", () => {
+    button.closest(".forest").classList.add("is-open");
+  });
+});
 
 const setupPublicationFilters = () => {
   const publicationItems = document.querySelectorAll("[data-publication-item]");

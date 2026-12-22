@@ -4,14 +4,14 @@
    6 Home     7 Lists  8 Article  9 Speaking          10 Contact
    11 Footer  12 Small screens    13 Admin (local editing tool)
 
-   Rules of thumb: serif for headings, sans for text; one accent (teal);
+   Rules of thumb: one sans family, bold headings; one accent (teal);
    thin rules separate items, boxes are kept for things you can pick.
    ========================================================================== */
 
 /* ===== 1 Tokens ===== */
 :root {
   --ink: #17201f;
-  --muted: #505d58;
+  --muted: #44504b;
   --paper: #fbfcf8;
   --wash: #f0f4ee;
   --line: #dce3db;
@@ -29,8 +29,7 @@
   --on-deep-muted: #b0c8c2;
   --deep-line: rgba(241, 246, 243, 0.22);
   --shadow: 0 18px 50px rgba(24, 44, 40, 0.14);
-  --serif: 'Source Serif 4', 'Noto Serif TC', 'Songti TC', Georgia, serif;
-  --sans: 'Inter', 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --container: 1120px;
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --edge: max(var(--gutter), calc((100% - var(--container)) / 2));
@@ -44,7 +43,7 @@
 
 [data-theme="dark"] {
   --ink: #e8edeb;
-  --muted: #a3b1ac;
+  --muted: #b3c0bb;
   --paper: #0f1716;
   --wash: #15201e;
   --line: #273431;
@@ -67,7 +66,9 @@
   box-sizing: border-box;
 }
 
+/* 1rem = 17px at the browser's default setting */
 html {
+  font-size: 106.25%;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -80,6 +81,10 @@ body {
   font-size: 1rem;
   line-height: 1.75;
   text-rendering: optimizeLegibility;
+}
+
+/* Light text on dark looks too heavy on a Mac without this. */
+[data-theme="dark"] body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -110,8 +115,7 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.35;
   text-wrap: balance;
 }
@@ -121,7 +125,8 @@ h2 {
 }
 
 h3 {
-  font-size: 1.18rem;
+  font-size: 1.15rem;
+  font-weight: 600;
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -209,7 +214,6 @@ html:not([lang="en"]) [data-lang="en"] {
 }
 
 .brand-name {
-  font-family: var(--serif);
   font-size: 1.3rem;
   font-weight: 600;
   line-height: 1;
@@ -217,7 +221,6 @@ html:not([lang="en"]) [data-lang="en"] {
 
 .brand-latin {
   color: var(--muted);
-  font-family: var(--serif);
   font-size: 1.02rem;
   line-height: 1;
 }
@@ -283,7 +286,7 @@ html:not([lang="en"]) [data-lang="en"] {
   color: var(--muted);
   cursor: pointer;
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
   line-height: 1;
 }
@@ -293,6 +296,10 @@ html:not([lang="en"]) [data-lang="en"] {
 .nav-toggle:hover {
   background: var(--wash);
   color: var(--ink);
+}
+
+.lang-toggle {
+  white-space: nowrap;
 }
 
 .nav-toggle {
@@ -404,7 +411,7 @@ html:not([lang="en"]) [data-lang="en"] {
   color: var(--muted);
   cursor: pointer;
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.35;
   text-align: center;
@@ -446,7 +453,7 @@ html:not([lang="en"]) [data-lang="en"] {
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.9rem;
 }
 
 .publication-tags .tag-button:not(.tag-static):hover,
@@ -654,7 +661,6 @@ html[lang="en"] .brand-name {
 .hero-statement {
   max-width: 27em;
   margin: 2.2rem 0 0;
-  font-family: var(--serif);
   font-size: clamp(1.25rem, 1.9vw, 1.5rem);
   font-weight: 600;
   line-height: 1.65;
@@ -699,11 +705,20 @@ html[lang="en"] .brand-name {
   border-bottom: 1px solid var(--line);
 }
 
+a.stat-item {
+  text-decoration: none;
+}
+
+a.stat-item:hover .stat-number,
+a.stat-item:hover .stat-label {
+  color: var(--teal-dark);
+}
+
 .stat-number {
   display: block;
-  font-family: var(--serif);
-  font-size: 2.7rem;
-  font-weight: 600;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-variant-numeric: lining-nums;
   line-height: 1.1;
 }
@@ -724,7 +739,6 @@ html[lang="en"] .brand-name {
 
 .featured-text h2 {
   color: var(--teal);
-  font-family: var(--sans);
   font-size: 1rem;
 }
 
@@ -734,7 +748,6 @@ html[lang="en"] .brand-name {
 
 .featured-text .featured-claim {
   margin-top: 0.7rem;
-  font-family: var(--serif);
   font-size: clamp(1.65rem, 2.9vw, 2.2rem);
   font-weight: 600;
   line-height: 1.45;
@@ -777,7 +790,7 @@ html[lang="en"] .brand-name {
 
 .forest thead th {
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: 0.9rem;
 }
 
 .forest tbody th {
@@ -845,12 +858,11 @@ html[lang="en"] .brand-name {
   position: absolute;
   top: 50%;
   left: calc(var(--est) / 9 * 100%);
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
   border-radius: 50%;
   background: var(--teal);
-  box-shadow: 0 0 0 2px var(--paper);
 }
 
 .forest tbody tr:not(.forest-group):hover th,
@@ -861,7 +873,7 @@ html[lang="en"] .brand-name {
 .forest .forest-axis {
   height: 26px;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
 }
 
 .forest-axis span {
@@ -871,10 +883,15 @@ html[lang="en"] .brand-name {
   transform: translateX(-50%);
 }
 
+/* Phones start with the age groups only; this button opens the rest. */
+.forest-more {
+  display: none;
+}
+
 .forest figcaption {
   margin-top: 1.1rem;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   line-height: 1.6;
 }
 
@@ -906,7 +923,6 @@ html[lang="en"] .brand-name {
 .paper-venue em {
   display: block;
   color: var(--teal-dark);
-  font-family: var(--serif);
   font-size: 1.02rem;
 }
 
@@ -999,7 +1015,6 @@ html[lang="en"] .brand-name {
 }
 
 .press-row a {
-  font-family: var(--serif);
   font-size: 1.2rem;
   font-weight: 600;
   text-decoration: none;
@@ -1076,7 +1091,6 @@ html[lang="en"] .brand-name {
 
 .contact-band strong {
   display: block;
-  font-family: var(--serif);
   font-size: 1.22rem;
   font-weight: 600;
 }
@@ -1179,7 +1193,7 @@ html[lang="en"] .brand-name {
 
 .author-role-badge {
   color: var(--teal);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
@@ -1263,7 +1277,7 @@ html[lang="en"] .brand-name {
 .publication-filter .tag-button {
   min-height: 30px;
   padding: 0.2rem 0.6rem;
-  font-size: 0.84rem;
+  font-size: 0.9rem;
 }
 
 .publication-groups {
@@ -1300,7 +1314,6 @@ html[lang="en"] .brand-name {
 .honor-award-group > h3 {
   margin-bottom: 1rem;
   color: var(--teal);
-  font-family: var(--sans);
   font-size: 1rem;
 }
 
@@ -1450,7 +1463,6 @@ html[lang="en"] .brand-name {
 }
 
 .activity-visual span {
-  font-family: var(--serif);
   font-size: 1.6rem;
   font-weight: 600;
   line-height: 1.25;
@@ -1546,9 +1558,21 @@ html[lang="en"] .brand-name {
   margin: 0.8rem 0 0;
 }
 
-.research-block .research-impact-note {
+.area-list {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.area-list h3 {
+  font-size: 1.05rem;
+}
+
+.research-block .area-list p {
+  margin-top: 0.15rem;
   color: var(--muted);
-  font-size: 0.95rem;
 }
 
 /* ===== 8 Article ===== */
@@ -1695,9 +1719,8 @@ html[lang="en"] .brand-name {
 
 .article-body blockquote p {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 1.16rem;
-  font-weight: 600;
+  font-size: 1.06rem;
+  font-weight: 500;
   line-height: 1.8;
 }
 
@@ -1736,6 +1759,11 @@ html[lang="en"] .brand-name {
 .article-body .math-display .katex-display {
   min-width: max-content;
   margin: 0;
+}
+
+/* Long DOIs may break anywhere */
+.article-body a {
+  overflow-wrap: anywhere;
 }
 
 .article-body .math-inline {
@@ -1919,7 +1947,7 @@ html[lang="en"] .brand-name {
 }
 
 .article-taxonomy-label {
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1960,14 +1988,13 @@ html[lang="en"] .brand-name {
 .series-nav-label {
   display: block;
   color: var(--teal-dark);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
 .series-nav-title {
   display: block;
   margin-top: 0.2rem;
-  font-family: var(--serif);
   font-weight: 600;
   line-height: 1.6;
 }
@@ -2030,13 +2057,12 @@ a.series-nav-link:hover .series-nav-title {
 .article-author .article-end-label {
   margin: 0;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 500;
 }
 
 .article-author-name {
   margin: 0;
-  font-family: var(--serif);
   font-size: 1.2rem;
   font-weight: 600;
 }
@@ -2072,7 +2098,6 @@ a.series-nav-link:hover .series-nav-title {
   display: block;
   padding: 0.9rem 0;
   border-top: 1px solid var(--line);
-  font-family: var(--serif);
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.6;
@@ -2087,7 +2112,7 @@ a.series-nav-link:hover .series-nav-title {
 .article-license {
   margin: 0;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.9rem;
 }
 
 /* ===== 9 Speaking ===== */
@@ -2155,7 +2180,7 @@ a.series-nav-link:hover .series-nav-title {
   border-radius: 3px;
   background: rgba(0, 0, 0, 0.78);
   color: #ffffff;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
@@ -2412,7 +2437,7 @@ a.audience-card:hover {
 .contact-list a > span {
   display: block;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
 
 .contact-list strong {
@@ -2436,7 +2461,7 @@ a.audience-card:hover {
 
 .footer-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 0.8fr) max-content;
   gap: 2.5rem;
 }
 
@@ -2448,7 +2473,6 @@ a.audience-card:hover {
 .footer-brand .footer-name {
   margin: 0;
   color: var(--on-deep);
-  font-family: var(--serif);
   font-size: 1.3rem;
   font-weight: 600;
   line-height: 1.3;
@@ -2496,7 +2520,7 @@ a.audience-card:hover {
   margin: 2.8rem 0 0;
   padding-top: 1.3rem;
   border-top: 1px solid var(--deep-line);
-  font-size: 0.86rem;
+  font-size: 0.9rem;
 }
 
 .back-to-top {
@@ -2736,11 +2760,6 @@ a.audience-card:hover {
 }
 
 @media (max-width: 600px) {
-  .stats-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.6rem;
-  }
-
   .hero-actions .button,
   .lecture-actions .button {
     flex: 1 1 auto;
@@ -2748,7 +2767,7 @@ a.audience-card:hover {
 
   .forest table {
     table-layout: fixed;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
   }
 
   .forest thead th:first-child {
@@ -2770,7 +2789,7 @@ a.audience-card:hover {
 
   .forest tbody .forest-value span {
     display: block;
-    font-size: 0.82rem;
+    font-size: 0.9rem;
   }
 
   .forest td,
@@ -2840,9 +2859,409 @@ a.audience-card:hover {
     padding: 1.3rem;
   }
 
-  .footer-main {
+}
+
+/* Phones: every list item sits in its own card and says less. The home page is
+   also re-ordered so people meet the person and the plain writing first. */
+@media (max-width: 760px) {
+  .wide-only {
+    display: none;
+  }
+
+  .page-hero {
+    padding: 2.25rem 0 1.9rem;
+  }
+
+  .page-hero p {
+    margin-top: 0.8rem;
+    font-size: 1rem;
+  }
+
+  .publication-item,
+  .honor-item,
+  .post-row,
+  .timeline-item,
+  .activity-log article,
+  .media-coverage-item {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 0.2rem;
+    margin-top: 0.8rem;
+    padding: 1rem 1.1rem 1.05rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .publication-item h3,
+  .honor-item h3,
+  .timeline-item h3,
+  .media-coverage-item h3 {
+    font-size: 1.05rem;
+  }
+
+  /* The title links to the paper, which carries all of this. */
+  .publication-item .publication-doi,
+  .publication-item .publication-summary,
+  .publication-item .publication-tags {
+    display: none;
+  }
+
+  .post-row p:not(.post-meta) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .highlight-grid.highlight-grid-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.3rem 0.8rem;
+  }
+
+  .highlight-grid-compact .video-play {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+  }
+
+  .highlight-grid-compact .video-play::after {
+    border-width: 7px 0 7px 12px;
+  }
+
+  .highlight-grid-compact .highlight-item h3 {
+    margin-top: 0.6rem;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .footer-links-pages {
+    columns: 1;
+  }
+
+  .blog-index > .blog-filter + .post-row,
+  .blog-index > .post-row:first-of-type {
+    margin-top: 0.8rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .media-coverage-list {
+    border-bottom: 0;
+  }
+
+  [data-page="home"] main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-page="home"] .recognition-section { order: 1; }
+  [data-page="home"] .writing-section { order: 2; }
+  [data-page="home"] .featured-lecture { order: 3; }
+  [data-page="home"] .featured-research { order: 4; }
+  [data-page="home"] .papers-section { order: 5; }
+  [data-page="home"] .focus-section { order: 6; }
+  [data-page="home"] .path-section { order: 7; }
+  [data-page="home"] .contact-band { order: 8; }
+
+  [data-page="home"] main > .section:not(.stats-section) {
+    padding-top: 2.75rem !important;
+    padding-bottom: 2.75rem;
+  }
+
+  /* Every other section on a tinted full-width band */
+  [data-page="home"] .writing-section,
+  [data-page="home"] .featured-research {
+    background: var(--wash);
+    box-shadow: 0 0 0 100vmax var(--wash);
+    clip-path: inset(0 -100vmax);
+  }
+
+  [data-page="home"] .section-heading {
+    margin-bottom: 1.1rem;
+  }
+
+  .hero {
+    border-bottom: 0;
+  }
+
+  .hero-portrait {
+    order: -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-portrait img {
+    object-position: 60% 46%;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem var(--gutter) 1.75rem;
+  }
+
+  .hero h1 {
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.8rem;
+  }
+
+  .hero-name {
+    font-size: 2.6rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-latin,
+  html[lang="en"] .hero-name {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  html[lang="en"] .hero-latin {
+    font-size: 2.3rem;
+  }
+
+  .hero-copy {
+    order: 1;
+    margin-top: 0.8rem;
+    color: var(--ink);
+  }
+
+  .hero-statement {
+    order: 2;
+    margin-top: 0.7rem;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  .hero-statement .phrase {
+    display: inline;
+  }
+
+  .hero-actions,
+  .lecture-actions {
+    order: 3;
+    gap: 0.5rem;
+    margin-top: 1.3rem;
+  }
+
+  .hero-actions .button,
+  .lecture-actions .button {
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .stat-item,
+  .highlight-card,
+  [data-page="home"] .post-card,
+  .paper-row {
+    padding: 1rem 1.1rem 1.05rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  a.stat-item {
+    padding: 0.75rem 1rem 0.8rem;
+  }
+
+  .stat-number {
+    color: var(--teal-dark);
+    font-size: 1.75rem;
+  }
+
+  .stat-label {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .highlight-cards,
+  [data-page="home"] .post-list,
+  .paper-list {
+    display: grid;
+    gap: 0.8rem;
+    border: 0;
+  }
+
+  [data-page="home"] .post-card p:last-child {
+    -webkit-line-clamp: 2;
+  }
+
+  .press-row {
+    margin-top: 1.4rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .press-row p {
+    margin-bottom: 0.35rem;
+  }
+
+  .press-row ul {
+    gap: 0.3rem 1.2rem;
+  }
+
+  .press-row a {
+    font-size: 1rem;
+  }
+
+  .featured-lecture {
+    gap: 1.2rem;
+  }
+
+  .featured-research {
+    gap: 1.8rem;
+  }
+
+  .featured-text .featured-claim {
+    margin-top: 0.4rem;
+    font-size: 1.5rem;
+  }
+
+  .featured-text p {
+    margin-top: 0.8rem;
+  }
+
+  .forest {
+    padding: 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .forest .forest-value {
+    width: 5.6rem;
+  }
+
+  .forest thead th:first-child {
+    width: 3.9rem;
+  }
+
+  .forest:not(.is-open) tbody:not(:first-of-type) {
+    display: none;
+  }
+
+  .forest-more {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--teal-dark);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .forest.is-open .forest-more {
+    display: none;
+  }
+
+  .paper-venue,
+  .paper-venue em {
+    font-size: 0.9rem;
+  }
+
+  .paper-row h3 {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 1rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  /* Four papers are enough here; the full list is one tap away. */
+  .paper-row:nth-child(n + 5) {
+    display: none;
+  }
+
+  .focus-grid {
+    gap: 1.1rem;
+  }
+
+  [data-page="home"] .path-list li {
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 0.85rem 0;
+  }
+
+  .path-list h3 {
+    font-size: 1.02rem;
+  }
+
+  .path-section > .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .path-section .section-more {
+    margin: 0;
+  }
+
+  .contact-band {
+    padding-top: 2.75rem;
+    padding-bottom: 3rem;
+  }
+
+  .contact-band ul {
+    gap: 1.1rem;
+    margin-top: 1.3rem;
+  }
+
+  .contact-band a {
+    padding-top: 0.9rem;
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.8rem 1.2rem;
+  }
+
+  .footer-main > :first-child,
+  .footer-main > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Phones: keep the name and the header buttons on one line */
+@media (max-width: 430px) {
+  html[lang="en"] .brand-name {
+    display: none;
+  }
+}
+
+@media (max-width: 385px) {
+  .brand {
+    gap: 0.4rem;
+  }
+
+  .brand-name,
+  html[lang="en"] .brand-latin {
+    font-size: 1.12rem;
+  }
+
+  .brand-latin {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 345px) {
+  html:not([lang="en"]) .brand-latin {
+    display: none;
   }
 }
 

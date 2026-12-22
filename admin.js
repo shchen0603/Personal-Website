@@ -456,7 +456,7 @@ if (adminApp) {
   const BLOG_FEED_DESCRIPTION = "心血管流行病學、臨床醫學、公共衛生與研究方法之間的筆記與觀察。";
   const buildBlogFeedLinkTag = (href) =>
     `<link rel="alternate" type="application/rss+xml" title="陳思翰 Szu-Han Chen Blog RSS" href="${href}">`;
-  const POST_ASSET_VERSION = "20261223-redesign";
+  const POST_ASSET_VERSION = "20261223-v2";
   const DEFAULT_OG_IMAGE = "assets/share-card.jpg";
   const ARTICLE_LICENSE_URL = "https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant";
   const AUTHOR_LINKEDIN_URL = "https://www.linkedin.com/in/szu-han-chen-med/";
@@ -467,7 +467,6 @@ if (adminApp) {
     const urls = [
       "",
       "about.html",
-      "research.html",
       "publications.html",
       "honors.html",
       "speaking-media.html",
@@ -1274,7 +1273,7 @@ if (adminApp) {
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">${katexCss}
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">${katexCss}
     <link rel="stylesheet" href="../styles.css?v=${POST_ASSET_VERSION}">
     ${buildBlogFeedLinkTag(`../${BLOG_FEED_PATH}`)}
     <script type="application/ld+json">${jsonLd}</script>
@@ -1386,7 +1385,7 @@ if (adminApp) {
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="stylesheet" href="../styles.css?v=${POST_ASSET_VERSION}">
     <script type="application/ld+json">${jsonLd}</script>
     <!-- Cloudflare Web Analytics -->
@@ -2991,7 +2990,7 @@ if (adminApp) {
       <div class="admin-check-row">
         ${checkbox("firstAuthor", "第一作者", true)}
         ${checkbox("correspondingAuthor", "通訊作者", false)}
-        ${checkbox("featured", "設為 Research 頁代表作", false)}
+        ${checkbox("featured", "標為首頁的代表研究", false)}
       </div>
     `;
   };
@@ -3508,7 +3507,7 @@ if (adminApp) {
         <div class="admin-check-row">
           ${checkbox("firstAuthor", "第一作者", item.firstAuthor)}
           ${checkbox("correspondingAuthor", "通訊作者", item.correspondingAuthor)}
-          ${checkbox("featured", "設為 Research 頁代表作", item.featured)}
+          ${checkbox("featured", "標為首頁的代表研究", item.featured)}
         </div>
         ${editorActionsMarkup()}
       `;

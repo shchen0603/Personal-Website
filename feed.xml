@@ -6,7 +6,15 @@
     <description>心血管流行病學、臨床醫學、公共衛生與研究方法之間的筆記與觀察。</description>
     <language>zh-TW</language>
     <atom:link href="https://shchen0603.github.io/Personal-Website/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0800</lastBuildDate>
+    <item>
+      <title>為什麼醫學生值得學研究？</title>
+      <link>https://shchen0603.github.io/Personal-Website/posts/2026-12-22-why-research.html</link>
+      <guid isPermaLink="true">https://shchen0603.github.io/Personal-Website/posts/2026-12-22-why-research.html</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0800</pubDate>
+      <category>學術隨筆</category>
+      <description>不是每個醫學生都需要做研究，但最好讀得懂研究。這篇用一場簡短的訪問，聊聊我怎麼從 wet lab 走到臨床心臟學、最挫折的 Western blotting，以及研究如何讓我在相信一個結果之前，先多問一句。</description>
+    </item>
     <item>
       <title>流行病學方法教學 08 | Kaplan-Meier Curve 與 Cox Model：時間到事件資料怎麼被分析？</title>
       <link>https://shchen0603.github.io/Personal-Website/posts/2026-12-15-08-kaplan-meier-cox.html</link>

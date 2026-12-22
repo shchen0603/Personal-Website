@@ -1,25 +1,28 @@
 window.SITE_CONFIG = {
   siteOrigin: "https://shchen0603.github.io/Personal-Website",
   navItems: [
-    { href: "index.html", label: "Home", zh: "首頁", page: "home" },
+    { href: "about.html", label: "About", zh: "關於", page: "about" },
+    { href: "research.html", label: "Research", zh: "研究", page: "research" },
     { href: "publications.html", label: "Publications", zh: "著作", page: "publications" },
+    { href: "speaking-media.html", label: "Speaking", zh: "演講", page: "speaking-media" },
     { href: "blog.html", label: "Blog", zh: "網誌", page: "blog" },
     { href: "honors.html", label: "Honors", zh: "榮譽", page: "honors" },
-    { href: "speaking-media.html", label: "Speaking", zh: "演講", page: "speaking-media" },
     { href: "activities.html", label: "Activities", zh: "活動", page: "activities" },
-    { href: "contact.html", label: "Contact", zh: "聯絡", page: "contact" }
+    { href: "contact.html", label: "Contact", zh: "聯絡", page: "contact", cta: true }
   ],
   footerLinks: [
     { href: "about.html", label: "About", zh: "關於" },
     { href: "research.html", label: "Research", zh: "研究" },
     { href: "publications.html", label: "Publications", zh: "著作" },
-    { href: "honors.html", label: "Honors", zh: "榮譽" },
     { href: "speaking-media.html", label: "Speaking & Media", zh: "演講與媒體" },
-    { href: "activities.html", label: "Activities", zh: "活動" },
     { href: "blog.html", label: "Blog", zh: "網誌" },
+    { href: "honors.html", label: "Honors", zh: "榮譽" },
+    { href: "activities.html", label: "Activities", zh: "活動" },
     { href: "contact.html", label: "Contact", zh: "聯絡" },
     { href: "https://orcid.org/0009-0006-4557-9097", label: "ORCID", external: true },
     { href: "https://scholar.google.com/citations?user=0CdlnrgAAAAJ&hl=zh-TW", label: "Google Scholar", external: true },
+    { href: "https://www.researchgate.net/profile/Szu-Han-Chen-7", label: "ResearchGate", external: true },
+    { href: "https://www.linkedin.com/in/szu-han-chen-med/", label: "LinkedIn", external: true },
     { href: "https://github.com/shchen0603/Personal-Website", label: "GitHub", external: true }
   ],
   blogTagOptions: [
@@ -31,9 +34,9 @@ window.SITE_CONFIG = {
   ],
   blogSeriesOptions: [],
   publicationCategoryOptions: [
-    { slug: "journal-publications", label: "Journal Publications" },
-    { slug: "published-conference-abstracts", label: "Published Conference Abstracts" },
-    { slug: "journal-cover-features", label: "Journal Cover Features" }
+    { slug: "journal-publications", label: "Journal Publications", zh: "期刊論文" },
+    { slug: "published-conference-abstracts", label: "Published Conference Abstracts", zh: "已發表會議摘要" },
+    { slug: "journal-cover-features", label: "Journal Cover Features", zh: "期刊封面" }
   ],
   publicationTagGroupOptions: ["Study Design", "Topics"],
   publicationTagOptions: [

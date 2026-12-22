@@ -456,8 +456,8 @@ if (adminApp) {
   const BLOG_FEED_DESCRIPTION = "心血管流行病學、臨床醫學、公共衛生與研究方法之間的筆記與觀察。";
   const buildBlogFeedLinkTag = (href) =>
     `<link rel="alternate" type="application/rss+xml" title="陳思翰 Szu-Han Chen Blog RSS" href="${href}">`;
-  const POST_ASSET_VERSION = "20261117-article-end";
-  const DEFAULT_OG_IMAGE = "assets/cardiovascular-epidemiology-hero-og.jpg";
+  const POST_ASSET_VERSION = "20261223-redesign";
+  const DEFAULT_OG_IMAGE = "assets/share-card.jpg";
   const ARTICLE_LICENSE_URL = "https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant";
   const AUTHOR_LINKEDIN_URL = "https://www.linkedin.com/in/szu-han-chen-med/";
   const RELATED_POST_LIMIT = 3;
@@ -1143,6 +1143,15 @@ if (adminApp) {
     ].slice(0, RELATED_POST_LIMIT);
   };
 
+  // "Series 08 | Title" gets its series name on a line of its own.
+  const renderArticleTitle = (title) => {
+    const [series, ...rest] = String(title).split(" | ");
+
+    return rest.length
+      ? `<span class="title-series">${escapeHtmlContent(series)}<span class="sr-only"> | </span></span>${escapeHtmlContent(rest.join(" | "))}`
+      : escapeHtmlContent(title);
+  };
+
   const buildArticleEndHtml = (post, content) => {
     const canonicalUrl = `${SITE_ORIGIN}/${getStaticBlogPath(post)}`;
     const shareUrl = encodeURIComponent(canonicalUrl);
@@ -1154,7 +1163,7 @@ if (adminApp) {
     ].map(([label, href]) =>
       `<a class="share-button" href="${escapeHtmlContent(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`).join("");
     const shareHtml = `<div class="article-share"><p class="article-end-label"><span data-lang="zh">覺得有幫助？分享給需要的人</span><span data-lang="en">Share this article</span></p><div class="article-share-links">${shareLinks}<button class="share-button" type="button" data-copy-link="${escapeHtmlContent(canonicalUrl)}"><span data-lang="zh">複製連結</span><span data-lang="en">Copy link</span></button></div></div>`;
-    const authorHtml = `<div class="article-author"><img class="article-author-photo" src="../assets/portrait-sm.webp" alt="陳思翰 Szu-Han Chen" width="600" height="800" loading="lazy" decoding="async"><div class="article-author-text"><p class="article-end-label"><span data-lang="zh">作者</span><span data-lang="en">About the author</span></p><p class="article-author-name">陳思翰 Szu-Han Chen</p><p class="article-author-bio"><span data-lang="zh">國立陽明交通大學醫學系學生、哈佛大學陳曾熙公共衛生學院研究合作者，研究心血管與營養流行病學，並在這裡用證據思維解讀醫學研究與健康新聞。</span><span data-lang="en">MD candidate at National Yang Ming Chiao Tung University and research collaborator at Harvard T.H. Chan School of Public Health, working in cardiovascular and nutritional epidemiology.</span></p><p class="article-author-links"><a href="../about.html"><span data-lang="zh">關於我</span><span data-lang="en">About</span></a><a href="../blog.html"><span data-lang="zh">所有文章</span><span data-lang="en">All posts</span></a><a href="../${BLOG_FEED_PATH}"><span data-lang="zh">RSS 訂閱</span><span data-lang="en">RSS feed</span></a><a href="${AUTHOR_LINKEDIN_URL}" rel="noreferrer">LinkedIn</a></p></div></div>`;
+    const authorHtml = `<div class="article-author"><img class="article-author-photo" src="../assets/portrait-face.webp" alt="陳思翰 Szu-Han Chen" width="280" height="280" loading="lazy" decoding="async"><div class="article-author-text"><p class="article-end-label"><span data-lang="zh">作者</span><span data-lang="en">About the author</span></p><p class="article-author-name">陳思翰 Szu-Han Chen</p><p class="article-author-bio"><span data-lang="zh">國立陽明交通大學醫學系學生、哈佛大學陳曾熙公共衛生學院研究合作者，研究心血管與營養流行病學，並在這裡用證據思維解讀醫學研究與健康新聞。</span><span data-lang="en">MD candidate at National Yang Ming Chiao Tung University and research collaborator at Harvard T.H. Chan School of Public Health, working in cardiovascular and nutritional epidemiology.</span></p><p class="article-author-links"><a href="../about.html"><span data-lang="zh">關於我</span><span data-lang="en">About</span></a><a href="../blog.html"><span data-lang="zh">所有文章</span><span data-lang="en">All posts</span></a><a href="../${BLOG_FEED_PATH}"><span data-lang="zh">RSS 訂閱</span><span data-lang="en">RSS feed</span></a><a href="${AUTHOR_LINKEDIN_URL}" rel="noreferrer">LinkedIn</a></p></div></div>`;
     const related = getRelatedPosts(post, content);
     const relatedHtml = related.length
       ? `<nav class="article-related" aria-label="延伸閱讀"><p class="article-end-label"><span data-lang="zh">延伸閱讀</span><span data-lang="en">Keep reading</span></p><ul>${related.map((item) => `<li><a href="../${escapeHtmlContent(getStaticBlogPath(item))}">${escapeHtmlContent(item.title || "")}</a></li>`).join("")}</ul></nav>`
@@ -1265,7 +1274,7 @@ if (adminApp) {
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=Noto+Sans+TC:wght@400;700&amp;display=swap" rel="stylesheet">${katexCss}
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">${katexCss}
     <link rel="stylesheet" href="../styles.css?v=${POST_ASSET_VERSION}">
     ${buildBlogFeedLinkTag(`../${BLOG_FEED_PATH}`)}
     <script type="application/ld+json">${jsonLd}</script>
@@ -1283,9 +1292,9 @@ if (adminApp) {
     <main id="main">
       <article class="article" lang="zh-Hant">
         <header class="article-header">
-          <a class="back-link" href="../blog.html">Back to Blog</a>
+          <a class="back-link" href="../blog.html"><span data-lang="zh">所有文章</span><span data-lang="en">All posts</span></a>
           <p class="post-category">${escapeHtmlContent(post.dateLabel || post.date || "")}</p>
-          <h1>${escapeHtmlContent(title)}</h1>
+          <h1>${renderArticleTitle(title)}</h1>
           <p class="article-dek">${escapeHtmlContent(excerpt)}</p>
         </header>
         <div class="article-body">
@@ -1301,7 +1310,7 @@ if (adminApp) {
 
     <button class="back-to-top" data-back-to-top aria-label="回到頂部" title="回到頂部">↑</button>
 
-    <script src="../site-config.js"></script>${katexJs}
+    <script src="../site-config.js?v=${POST_ASSET_VERSION}"></script>${katexJs}
     <script src="../script.js?v=${POST_ASSET_VERSION}"></script>
   </body>
 </html>
@@ -1318,12 +1327,13 @@ if (adminApp) {
     const canonicalUrl = `${SITE_ORIGIN}/${getStaticActivityPath(activity)}`;
     const ogImage = activity.image
       ? getAbsoluteAssetUrl(activity.image)
-      : `${SITE_ORIGIN}/assets/cardiovascular-epidemiology-hero-og.jpg`;
+      : `${SITE_ORIGIN}/assets/share-card.jpg`;
     const dateLabel = getStaticActivityDateLabel(activity);
     const meta = activity.meta || dateLabel || "Activity";
-    const compactMeta = dateLabel && activity.year && meta.startsWith(`${activity.year} · `)
-      ? meta.slice(`${activity.year} · `.length)
-      : meta;
+    const metaDatePrefix = [dateLabel, activity.year]
+      .map((label) => `${label} · `)
+      .find((prefix) => dateLabel && meta.startsWith(prefix)) || "";
+    const compactMeta = meta.slice(metaDatePrefix.length);
     const body = getStaticActivityBody(activity)
       .map((paragraph) => /^[#>]/.test(String(paragraph).trim())
         ? renderMarkdownBlockForStatic(paragraph)
@@ -1376,8 +1386,8 @@ if (adminApp) {
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=Noto+Sans+TC:wght@400;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="../styles.css?v=${POST_ASSET_VERSION}">
     <script type="application/ld+json">${jsonLd}</script>
     <!-- Cloudflare Web Analytics -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"a8f57387064d4f27b1ba086354d6ac5f"}'></script>
@@ -1393,7 +1403,7 @@ if (adminApp) {
     <main id="main">
       <article class="article">
         <header class="article-header">
-          <a class="back-link" href="../activities.html">Back to Activities</a>
+          <a class="back-link" href="../activities.html"><span data-lang="zh">所有活動</span><span data-lang="en">All activities</span></a>
           <p class="post-category">${escapeHtmlContent(dateLabel ? `${dateLabel} · ${compactMeta}` : compactMeta)}</p>
           <h1>${escapeHtmlContent(title)}</h1>
           <p class="article-dek">${escapeHtmlContent(summary)}</p>
@@ -1409,8 +1419,8 @@ if (adminApp) {
 
     <button class="back-to-top" data-back-to-top aria-label="回到頂部" title="回到頂部">↑</button>
 
-    <script src="../site-config.js"></script>
-    <script src="../script.js"></script>
+    <script src="../site-config.js?v=${POST_ASSET_VERSION}"></script>
+    <script src="../script.js?v=${POST_ASSET_VERSION}"></script>
   </body>
 </html>
 `;
@@ -3465,10 +3475,13 @@ if (adminApp) {
           <p class="eyebrow">Home Highlight</p>
           <h2>${escapeHTML(item.title || "Untitled")}</h2>
         </div>
-        <p class="admin-help">首頁「近期學術亮點」三張卡片由這裡管理。建議放三項：一項研究成果（含 DOI 連結）、一項獎項、一項媒體報導，但你可以依當下重點隨時調整。順序就是顯示順序，新增項目會出現在最上方，可以拖到對的位置或刪除後重建。</p>
+        <p class="admin-help">首頁「獎項與媒體」區塊由這裡管理；連結到代表論文（featured）的項目不會重複出現，因為代表論文在首頁已有獨立區塊。建議放三項：一項研究成果（含 DOI 連結）、一項獎項、一項媒體報導，但你可以依當下重點隨時調整。順序就是顯示順序，新增項目會出現在最上方，可以拖到對的位置或刪除後重建。</p>
         ${field("meta", "上方小標（例：2026 · Research / Media）", item.meta)}
         ${field("title", "標題", item.title)}
         ${textarea("description", "說明文字", item.description, 4)}
+        ${field("metaZh", "中文小標（可選；中文版頁面會優先顯示）", item.metaZh)}
+        ${field("titleZh", "中文標題（可選）", item.titleZh)}
+        ${textarea("descriptionZh", "中文說明（可選）", item.descriptionZh, 3)}
         ${field("href", "連結 URL（可選；填了標題會變成連結）", item.href)}
         ${editorActionsMarkup()}
       `;
@@ -3735,6 +3748,7 @@ if (adminApp) {
 
     if (state.section === "honors" && state.honorCategory === "mediaCoverage" && name === "title" && item.links?.[0]) {
       item.links[0].label = item.title || "Coverage";
+      delete item.links[0].labelZh;
     }
 
     if (state.section === "activities" && name === "featured" && value) {

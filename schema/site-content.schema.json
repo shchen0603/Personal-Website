@@ -75,6 +75,7 @@
       "required": ["label", "href"],
       "properties": {
         "label": { "type": "string", "minLength": 1 },
+        "labelZh": { "type": "string" },
         "href": { "type": "string", "minLength": 1 }
       }
     },
@@ -85,6 +86,9 @@
         "meta": { "type": "string" },
         "title": { "type": "string", "minLength": 1 },
         "description": { "type": "string" },
+        "metaZh": { "type": "string" },
+        "titleZh": { "type": "string" },
+        "descriptionZh": { "type": "string" },
         "href": { "type": "string" },
         "links": {
           "type": "array",
@@ -120,6 +124,7 @@
         "year": { "type": "string" },
         "date": { "type": "string" },
         "dateLabel": { "type": "string" },
+        "dateLabelZh": { "type": "string" },
         "scope": { "type": "string", "enum": ["international", "domestic"] },
         "title": { "type": "string", "minLength": 1 },
         "description": { "type": "string" },

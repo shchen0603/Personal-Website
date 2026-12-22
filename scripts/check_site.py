@@ -35,14 +35,19 @@ BLOG_FEED_PATH = "feed.xml"
 BLOG_FEED_TITLE = "陳思翰 Szu-Han Chen｜醫學證據與健康新聞解讀 Blog"
 BLOG_FEED_DESCRIPTION = "心血管流行病學、臨床醫學、公共衛生與研究方法之間的筆記與觀察。"
 BLOG_FEED_LINK_TAG = '<link rel="alternate" type="application/rss+xml" title="陳思翰 Szu-Han Chen Blog RSS" href="{href}">'
-POST_ASSET_VERSION = "20261117-article-end"
-DEFAULT_OG_IMAGE = "assets/cardiovascular-epidemiology-hero-og.jpg"
+POST_ASSET_VERSION = "20261223-redesign"
+DEFAULT_OG_IMAGE = "assets/share-card.jpg"
 ARTICLE_LICENSE_URL = "https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant"
 AUTHOR_LINKEDIN_URL = "https://www.linkedin.com/in/szu-han-chen-med/"
 RELATED_POST_LIMIT = 3
-HOME_POST_LIMIT = 2
+HOME_POST_LIMIT = 3
+HOME_PAPER_LIMIT = 5
 HOME_POSTS_STATIC_START = "<!-- HOME POSTS STATIC START -->"
 HOME_POSTS_STATIC_END = "<!-- HOME POSTS STATIC END -->"
+HOME_PAPERS_STATIC_START = "<!-- HOME PAPERS STATIC START -->"
+HOME_PAPERS_STATIC_END = "<!-- HOME PAPERS STATIC END -->"
+RESEARCH_FEATURED_STATIC_START = "<!-- RESEARCH FEATURED STATIC START -->"
+RESEARCH_FEATURED_STATIC_END = "<!-- RESEARCH FEATURED STATIC END -->"
 HOME_JSON_LD_START = "<!-- HOME JSON-LD START -->"
 HOME_JSON_LD_END = "<!-- HOME JSON-LD END -->"
 HOME_HIGHLIGHTS_STATIC_START = "<!-- HOME HIGHLIGHTS STATIC START -->"
@@ -72,9 +77,9 @@ SPEAKING_MEDIA_STATIC_END = "<!-- SPEAKING MEDIA STATIC END -->"
 SPEAKING_MEDIA_JSON_LD_START = "<!-- SPEAKING MEDIA JSON-LD START -->"
 SPEAKING_MEDIA_JSON_LD_END = "<!-- SPEAKING MEDIA JSON-LD END -->"
 PUBLICATION_CATEGORY_OPTIONS = [
-    {"slug": "journal-publications", "label": "Journal Publications"},
-    {"slug": "published-conference-abstracts", "label": "Published Conference Abstracts"},
-    {"slug": "journal-cover-features", "label": "Journal Cover Features"},
+    {"slug": "journal-publications", "label": "Journal Publications", "zh": "期刊論文"},
+    {"slug": "published-conference-abstracts", "label": "Published Conference Abstracts", "zh": "已發表會議摘要"},
+    {"slug": "journal-cover-features", "label": "Journal Cover Features", "zh": "期刊封面"},
 ]
 PUBLICATION_SELF_NAME_PATTERN = re.compile(r"\b(Szu[- ]?Han\s+Chen)\b", re.I)
 INTENTIONAL_NOINDEX_PAGES = {
@@ -87,7 +92,7 @@ INTENTIONAL_NOINDEX_PAGES = {
     "talks/2026-12-ckhs/live.html",
 }
 PLACEHOLDER_BLOG_TITLES = {"新文章", "New post", "Untitled post"}
-ALLOWED_RAW_ASSETS = {"assets/cardiovascular-epidemiology-hero-og.jpg"}
+ALLOWED_RAW_ASSETS = {"assets/share-card.jpg", "assets/cardiovascular-epidemiology-hero-og.jpg"}
 RAW_IMAGE_PATTERN = re.compile(r"\.(jpe?g|png|heic|heif|tiff?)$", re.I)
 
 errors: list[str] = []
@@ -114,6 +119,23 @@ def escape(value="") -> str:
     # &#039;; treating those equivalent entities as different made every page
     # look stale after publishing from the admin UI.
     return html.escape(str(value), quote=True).replace("&#x27;", "&#039;")
+
+
+def bi(zh: str, en: str) -> str:
+    """Both languages inline; CSS shows the active one. Arguments are already-safe HTML."""
+    return f'<span data-lang="zh">{zh}</span><span data-lang="en">{en}</span>'
+
+
+def bi_optional(zh, en) -> str:
+    return bi(escape(zh), escape(en)) if zh else escape(en)
+
+
+def render_article_title(title: str) -> str:
+    """'Series 08 | Title' gets its series name on a line of its own."""
+    series, separator, rest = str(title).partition(" | ")
+    if not separator:
+        return escape(title)
+    return f'<span class="title-series">{escape(series)}<span class="sr-only"> | </span></span>{escape(rest)}'
 
 
 def render_text_with_breaks(value="") -> str:
@@ -205,7 +227,7 @@ def render_markdown_image(src="", alt="", caption="") -> str:
     caption_html = f"<figcaption>{render_inline_markdown(caption)}</figcaption>" if caption else ""
     return f"""
       <figure class="article-inline-image">
-        <img src="{escape(nested_asset(clean_src))}" alt="{escape(alt)}" loading="lazy" decoding="async">
+        <img src="{escape(nested_asset(clean_src))}" alt="{escape(alt)}"{image_size_attributes(clean_src)} loading="lazy" decoding="async">
         {caption_html}
       </figure>
     """
@@ -496,6 +518,43 @@ def site_url(relative_path: str) -> str:
     return f"{SITE_ORIGIN}/{relative_path}" if relative_path else f"{SITE_ORIGIN}/"
 
 
+# The admin page cannot read image sizes, so pages it publishes lack these
+# attributes until --fix runs. The staleness check ignores them.
+IMAGE_SIZE_ATTRIBUTES = re.compile(r' width="\d+" height="\d+"')
+
+
+def same_generated_page(existing: str, expected: str) -> bool:
+    return IMAGE_SIZE_ATTRIBUTES.sub("", existing) == IMAGE_SIZE_ATTRIBUTES.sub("", expected)
+
+
+def image_size(src: str) -> tuple[int, int] | None:
+    """Pixel size of a local SVG, WebP or PNG, so the page can reserve its space."""
+    path = ROOT / str(src).lstrip("/")
+    if is_remote_url(src) or not path.is_file():
+        return None
+    data = path.read_bytes()
+    if path.suffix.lower() == ".svg":
+        box = re.search(rb'viewBox="[\d.\-]+[ ,]+[\d.\-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"', data[:2000])
+        return (round(float(box[1])), round(float(box[2]))) if box else None
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        kind = data[12:16]
+        if kind == b"VP8X":
+            return int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1
+        if kind == b"VP8 ":
+            return int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF
+        if kind == b"VP8L":
+            bits = int.from_bytes(data[21:25], "little")
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    return None
+
+
+def image_size_attributes(src: str) -> str:
+    size = image_size(src)
+    return f' width="{size[0]}" height="{size[1]}"' if size else ""
+
+
 def nested_asset(value: str) -> str:
     return value if is_remote_url(value) else f"../{str(value).lstrip('/')}"
 
@@ -695,7 +754,7 @@ def article_end_html(post: dict, posts: list[dict]) -> str:
     )
     author_html = (
         '<div class="article-author">'
-        '<img class="article-author-photo" src="../assets/portrait-sm.webp" alt="陳思翰 Szu-Han Chen" width="600" height="800" loading="lazy" decoding="async">'
+        '<img class="article-author-photo" src="../assets/portrait-face.webp" alt="陳思翰 Szu-Han Chen" width="280" height="280" loading="lazy" decoding="async">'
         '<div class="article-author-text">'
         '<p class="article-end-label"><span data-lang="zh">作者</span><span data-lang="en">About the author</span></p>'
         '<p class="article-author-name">陳思翰 Szu-Han Chen</p>'
@@ -760,7 +819,7 @@ def build_blog_post_html(post: dict, posts: list[dict] | None = None) -> str:
         if has_math else ""
     )
     hero_image = (
-        f'<figure class="article-cover-image"><img class="article-image" src="{escape(nested_asset(post["image"]))}" alt="{escape(post.get("imageAlt") or title)}" loading="lazy" decoding="async"></figure>'
+        f'<figure class="article-cover-image"><img class="article-image" src="{escape(nested_asset(post["image"]))}" alt="{escape(post.get("imageAlt") or title)}"{image_size_attributes(post["image"])} loading="lazy" decoding="async"></figure>'
         if post.get("image") else ""
     )
     body = "".join(render_markdown_block(part) for part in as_list(post.get("body")))
@@ -804,7 +863,7 @@ def build_blog_post_html(post: dict, posts: list[dict] | None = None) -> str:
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=Noto+Sans+TC:wght@400;700&amp;display=swap" rel="stylesheet">{katex_css}
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">{katex_css}
     <link rel="stylesheet" href="../styles.css?v={POST_ASSET_VERSION}">
     {BLOG_FEED_LINK_TAG.format(href="../" + BLOG_FEED_PATH)}
     <script type="application/ld+json">{json_ld}</script>
@@ -822,9 +881,9 @@ def build_blog_post_html(post: dict, posts: list[dict] | None = None) -> str:
     <main id="main">
       <article class="article" lang="zh-Hant">
         <header class="article-header">
-          <a class="back-link" href="../blog.html">Back to Blog</a>
+          <a class="back-link" href="../blog.html"><span data-lang="zh">所有文章</span><span data-lang="en">All posts</span></a>
           <p class="post-category">{escape(post.get("dateLabel") or post.get("date") or "")}</p>
-          <h1>{escape(title)}</h1>
+          <h1>{render_article_title(title)}</h1>
           <p class="article-dek">{escape(excerpt)}</p>
         </header>
         <div class="article-body">
@@ -840,7 +899,7 @@ def build_blog_post_html(post: dict, posts: list[dict] | None = None) -> str:
 
     <button class="back-to-top" data-back-to-top aria-label="回到頂部" title="回到頂部">↑</button>
 
-    <script src="../site-config.js"></script>{katex_js}
+    <script src="../site-config.js?v={POST_ASSET_VERSION}"></script>{katex_js}
     <script src="../script.js?v={POST_ASSET_VERSION}"></script>
   </body>
 </html>
@@ -851,7 +910,7 @@ def build_activity_html(activity: dict) -> str:
     title = activity.get("title") or "Activity"
     summary = activity.get("summary") or activity.get("meta") or "Activity notes by Szu-Han Chen."
     canonical = site_url(activity_path(activity))
-    og_image = absolute_asset_url(activity["image"]) if activity.get("image") else site_url("assets/cardiovascular-epidemiology-hero-og.jpg")
+    og_image = absolute_asset_url(activity["image"]) if activity.get("image") else site_url("assets/share-card.jpg")
     date_label = activity_date_label(activity)
     meta = activity.get("meta") or date_label or "Activity"
     compact_meta = meta
@@ -871,7 +930,7 @@ def build_activity_html(activity: dict) -> str:
         + "".join(
             f"""
           <figure>
-            <img src="{escape(nested_asset(image["src"]))}" alt="{escape(image.get("alt") or title)}" loading="lazy" decoding="async">
+            <img src="{escape(nested_asset(image["src"]))}" alt="{escape(image.get("alt") or title)}"{image_size_attributes(image["src"])} loading="lazy" decoding="async">
             {f'<figcaption>{escape(image.get("caption"))}</figcaption>' if image.get("caption") else ""}
           </figure>
         """
@@ -911,8 +970,8 @@ def build_activity_html(activity: dict) -> str:
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=Noto+Sans+TC:wght@400;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="../styles.css?v={POST_ASSET_VERSION}">
     <script type="application/ld+json">{json_ld}</script>
     <!-- Cloudflare Web Analytics -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token":"a8f57387064d4f27b1ba086354d6ac5f"}}'></script>
@@ -928,7 +987,7 @@ def build_activity_html(activity: dict) -> str:
     <main id="main">
       <article class="article">
         <header class="article-header">
-          <a class="back-link" href="../activities.html">Back to Activities</a>
+          <a class="back-link" href="../activities.html"><span data-lang="zh">所有活動</span><span data-lang="en">All activities</span></a>
           <p class="post-category">{escape(f"{date_label} · {compact_meta}" if date_label else compact_meta)}</p>
           <h1>{escape(title)}</h1>
           <p class="article-dek">{render_text_with_breaks(summary)}</p>
@@ -944,8 +1003,8 @@ def build_activity_html(activity: dict) -> str:
 
     <button class="back-to-top" data-back-to-top aria-label="回到頂部" title="回到頂部">↑</button>
 
-    <script src="../site-config.js"></script>
-    <script src="../script.js"></script>
+    <script src="../site-config.js?v={POST_ASSET_VERSION}"></script>
+    <script src="../script.js?v={POST_ASSET_VERSION}"></script>
   </body>
 </html>
 """
@@ -992,14 +1051,16 @@ def publication_doi_text(value="") -> str:
 
 
 def build_publication_item_html(publication: dict) -> str:
-    link = publication.get("doi") or publication.get("href") or "#"
+    link = publication.get("doi") or publication.get("href") or ""
+    title = escape(publication.get("title"))
+    heading = f'<a href="{escape(link)}" rel="noreferrer">{title}</a>' if link else title
     tags = [tag for tag in as_list(publication.get("tags")) if isinstance(tag, dict)]
     tag_slugs = " ".join(slugify(tag.get("slug") or tag.get("label") or "") for tag in tags)
     badges = []
     if publication.get("firstAuthor"):
-        badges.append('<span class="author-role-badge author-role-first" title="First author">First author</span>')
+        badges.append(f'<span class="author-role-badge author-role-first">{bi("第一作者", "First author")}</span>')
     if publication.get("correspondingAuthor"):
-        badges.append('<span class="author-role-badge author-role-corresponding" title="Corresponding author">Corresponding author</span>')
+        badges.append(f'<span class="author-role-badge author-role-corresponding">{bi("通訊作者", "Corresponding author")}</span>')
     badge_html = (
         f'<div class="author-role-badges" aria-label="作者身份">{"".join(badges)}</div>'
         if badges else ""
@@ -1036,7 +1097,7 @@ def build_publication_item_html(publication: dict) -> str:
         f'          <article class="publication-item" data-publication-item data-tags="{escape(tag_slugs)}">',
         f'            <p class="publication-year">{escape(publication.get("year"))}</p>',
         "            <div>",
-        f'              <h3><a href="{escape(link)}" rel="noreferrer">{escape(publication.get("title"))}</a></h3>',
+        f'              <h3>{heading}</h3>',
     ]
     lines.extend(f"              {part}" for part in [badge_html, author_html, venue_html, doi_html, summary_html, explainer_html, tag_html] if part)
     lines.extend(["            </div>", "          </article>"])
@@ -1054,7 +1115,7 @@ def build_publications_static_html(content: dict) -> str:
         groups.append(
             f'        <section class="publication-group" data-publication-group data-publication-group-slug="{escape(group["slug"])}">\n'
             '          <div class="publication-group-heading">\n'
-            f'            <h3>{escape(group["label"])}</h3>\n'
+            f'            <h3>{bi(escape(group["zh"]), escape(group["label"]))}</h3>\n'
             f"{note}"
             "          </div>\n"
             '          <div class="publication-list">\n'
@@ -1155,7 +1216,7 @@ def build_item_links_html(item: dict, indent: str = "              ") -> str:
     if not links:
         return ""
     link_html = "".join(
-        f'<a href="{escape(link.get("href"))}" rel="noreferrer">{escape(link.get("label") or "Source")}</a>'
+        f'<a href="{escape(link.get("href"))}" rel="noreferrer">{bi_optional(link.get("labelZh"), link.get("label") or "Source")}</a>'
         for link in links
     )
     return f'{indent}<div class="publication-links">{link_html}</div>\n'
@@ -1164,7 +1225,7 @@ def build_item_links_html(item: dict, indent: str = "              ") -> str:
 def build_honor_item_html(item: dict) -> str:
     return (
         '          <article class="honor-item">\n'
-        f'            <p class="honor-year">{escape(honor_date_label(item))}</p>\n'
+        f'            <p class="honor-year">{bi_optional(item.get("dateLabelZh"), honor_date_label(item))}</p>\n'
         "            <div>\n"
         f'              <h3>{escape(item.get("title"))}</h3>\n'
         f'              <p>{escape(item.get("description"))}</p>\n'
@@ -1174,28 +1235,35 @@ def build_honor_item_html(item: dict) -> str:
     )
 
 
-def build_home_highlight_item_html(item: dict, index: int) -> str:
-    delay_class = " reveal-delay-1" if index == 1 else " reveal-delay-2" if index == 2 else " reveal-delay-3" if index >= 3 else ""
-    title = escape(item.get("title"))
+def featured_publication(content: dict) -> dict:
+    publications = as_list(content.get("publications"))
+    return next((item for item in publications if item.get("featured")), publications[0] if publications else {})
+
+
+def build_home_highlight_item_html(item: dict) -> str:
+    title = bi_optional(item.get("titleZh"), item.get("title"))
     href = str(item.get("href") or "").strip()
     heading = (
         f'<h3><a href="{escape(href)}" rel="noreferrer">{title}</a></h3>'
         if href else f"<h3>{title}</h3>"
     )
     return (
-        f'        <article class="highlight-card reveal{delay_class}">\n'
-        f'          <p class="timeline-meta">{escape(item.get("meta"))}</p>\n'
+        '        <article class="highlight-card">\n'
+        f'          <p class="timeline-meta">{bi_optional(item.get("metaZh"), item.get("meta"))}</p>\n'
         f"          {heading}\n"
-        f'          <p>{escape(item.get("description"))}</p>\n'
+        f'          <p>{bi_optional(item.get("descriptionZh"), item.get("description"))}</p>\n'
         f"{build_item_links_html(item, indent='          ')}"
         "        </article>"
     )
 
 
 def build_home_highlights_static_html(content: dict) -> str:
+    # The featured paper has its own section on the home page, so it is left out here.
+    featured_url = featured_publication(content).get("doi")
     items = "\n".join(
-        build_home_highlight_item_html(item, index)
-        for index, item in enumerate(as_list(content.get("homeHighlights")))
+        build_home_highlight_item_html(item)
+        for item in as_list(content.get("homeHighlights"))
+        if not item.get("href") or item.get("href") != featured_url
     )
     return (
         f"      {HOME_HIGHLIGHTS_STATIC_START}\n"
@@ -1204,17 +1272,46 @@ def build_home_highlights_static_html(content: dict) -> str:
     )
 
 
+def build_home_papers_static_html(content: dict) -> str:
+    featured = featured_publication(content)
+    papers = [
+        item for item in as_list(content.get("publications"))
+        if item is not featured and item.get("firstAuthor") and item.get("doi")
+        and publication_category(item)["slug"] == "journal-publications"
+    ][:HOME_PAPER_LIMIT]
+    rows = []
+    for paper in papers:
+        venue = str(paper.get("venue") or "").split(". ")[0]
+        explainer = (
+            f'          <p class="publication-explainer"><a href="{escape(paper.get("explainer"))}">'
+            f'{bi("中文白話解讀", "Plain-language explainer (in Chinese)")}</a></p>\n'
+            if paper.get("explainer") else ""
+        )
+        rows.append(
+            '        <article class="paper-row">\n'
+            f'          <p class="paper-venue"><em>{escape(venue)}</em> <span>{escape(paper.get("year"))}</span></p>\n'
+            f'          <h3><a href="{escape(paper.get("doi"))}" rel="noreferrer">{escape(paper.get("title"))}</a></h3>\n'
+            f"{explainer}"
+            "        </article>"
+        )
+    return (
+        f"        {HOME_PAPERS_STATIC_START}\n"
+        + "\n".join(rows)
+        + f"\n        {HOME_PAPERS_STATIC_END}"
+    )
+
+
 def build_honors_awards_static_html(content: dict) -> str:
     awards = as_list((content.get("honors") or {}).get("awards"))
     groups = []
-    for scope, label in [("international", "International Awards"), ("domestic", "Domestic Awards")]:
+    for scope, zh, label in [("international", "國際獎項", "International awards"), ("domestic", "國內獎項", "Domestic awards")]:
         items = [award for award in awards if (award.get("scope") or "domestic").lower() == scope]
         if not items:
             continue
         item_html = "\n".join(build_honor_item_html(item) for item in items)
         groups.append(
             f'        <section class="honor-award-group" data-award-scope="{scope}">\n'
-            f"          <h3>{label}</h3>\n"
+            f"          <h3>{bi(zh, label)}</h3>\n"
             '          <div class="honor-list">\n'
             f"{item_html}\n"
             "          </div>\n"
@@ -1290,6 +1387,16 @@ def build_about_publications_static_html(content: dict) -> str:
     )
 
 
+def build_research_featured_static_html(content: dict) -> str:
+    featured = featured_publication(content)
+    return build_static_item_block(
+        RESEARCH_FEATURED_STATIC_START,
+        RESEARCH_FEATURED_STATIC_END,
+        [featured] if featured else [],
+        build_publication_item_html,
+    )
+
+
 def build_about_recognition_static_html(content: dict) -> str:
     return build_static_item_block(
         ABOUT_RECOGNITION_STATIC_START,
@@ -1327,7 +1434,7 @@ def person_json_ld_data(content: dict) -> dict:
         "alternateName": "陳思翰",
         "url": f"{SITE_ORIGIN}/",
         "mainEntityOfPage": site_url("about.html"),
-        "image": site_url("assets/cardiovascular-epidemiology-hero-og.jpg"),
+        "image": site_url("assets/share-card.jpg"),
         "jobTitle": "Medical Student Researcher (MD Candidate)",
         "description": (
             "Medical student and MD candidate at National Yang Ming Chiao Tung University, "
@@ -1503,12 +1610,12 @@ def build_media_coverage_item_html(item: dict) -> str:
     for link in as_list(item.get("links")):
         if not isinstance(link, dict):
             continue
-        label = link.get("label") or "Coverage"
+        label = bi_optional(link.get("labelZh"), link.get("label") or "Coverage")
         href = str(link.get("href") or "").strip()
         if href:
-            links.append(f'<a href="{escape(href)}" rel="noreferrer">{escape(label)}</a>')
+            links.append(f'<a href="{escape(href)}" rel="noreferrer">{label}</a>')
         else:
-            links.append(f'<span class="media-pending" title="連結待補">{escape(label)} <em>(link pending)</em></span>')
+            links.append(f'<span class="media-pending" title="連結待補">{label} <em>(link pending)</em></span>')
     links_html = (
         f'              <div class="publication-links">{"".join(links)}</div>\n'
         if links else ""
@@ -1660,10 +1767,15 @@ def home_stat_counts(content: dict) -> dict[str, int]:
     # The home page counts peer-reviewed journal articles only; conference
     # abstracts and cover features are listed separately on publications.html.
     counts = static_counts(content)
-    counts.pop("publications")
+    journal_articles = [
+        item for item in as_list(content.get("publications"))
+        if publication_category(item)["slug"] == "journal-publications"
+    ]
     return {
-        "journalArticles": publication_category_counts(content)["journal-publications"],
-        **counts,
+        "journalArticles": len(journal_articles),
+        "firstAuthorArticles": sum(bool(item.get("firstAuthor")) for item in journal_articles),
+        "awards": counts["awards"],
+        "appearances": counts["appearances"],
     }
 
 
@@ -1676,7 +1788,7 @@ def build_home_posts_static_html(content: dict) -> str:
     )[:HOME_POST_LIMIT]
     for post in latest:
         cards.append(
-            '        <article class="post-card reveal">\n'
+            '        <article class="post-card">\n'
             f'          <p class="post-meta">{escape(post.get("dateLabel") or post.get("date") or "")}</p>\n'
             f'          <h3><a href="{escape(blog_path(post))}">{escape(post.get("title") or "")}</a></h3>\n'
             f'          <p>{render_text_with_breaks(post.get("excerpt") or "")}</p>\n'
@@ -1693,9 +1805,9 @@ def replace_home_stats_html(template: str, content: dict) -> str:
     updated = template
     for key, count in home_stat_counts(content).items():
         pattern = re.compile(
-            rf'(<span class="stat-number" data-stat="{re.escape(key)}" data-count=")[^"]+(">)[^<]*(</span>)'
+            rf'(<span class="stat-number" data-stat="{re.escape(key)}">)[^<]*(</span>)'
         )
-        updated, replacements = pattern.subn(rf"\g<1>{count}\g<2>{count}\g<3>", updated, count=1)
+        updated, replacements = pattern.subn(rf"\g<1>{count}\g<2>", updated, count=1)
         if replacements != 1:
             raise ValueError(f'index.html is missing the static "{key}" count.')
     return updated
@@ -1886,6 +1998,16 @@ def generate_static_files(content: dict) -> None:
     )
     write_text("honors.html", honors_html)
 
+    research_html = read_text("research.html")
+    research_html = replace_generated_block(
+        research_html,
+        RESEARCH_FEATURED_STATIC_START,
+        RESEARCH_FEATURED_STATIC_END,
+        build_research_featured_static_html(content),
+        "research.html",
+    )
+    write_text("research.html", research_html)
+
     about_html = read_text("about.html")
     about_html = replace_generated_block(
         about_html,
@@ -1960,6 +2082,13 @@ def generate_static_files(content: dict) -> None:
         HOME_POSTS_STATIC_START,
         HOME_POSTS_STATIC_END,
         build_home_posts_static_html(content),
+        "index.html",
+    )
+    index_html = replace_generated_block(
+        index_html,
+        HOME_PAPERS_STATIC_START,
+        HOME_PAPERS_STATIC_END,
+        build_home_papers_static_html(content),
         "index.html",
     )
     write_text("index.html", index_html)
@@ -2108,6 +2237,8 @@ def check_generated_files(content: dict) -> None:
         "honors.html",
     ) != honors_html:
         add_error("honors.html visible awards count is stale. Run python3 scripts/check_site.py --fix.")
+    if build_research_featured_static_html(content) not in read_text("research.html"):
+        add_error("research.html featured publication is stale. Run python3 scripts/check_site.py --fix.")
     if build_about_publications_static_html(content) not in about_html:
         add_error("about.html selected publications are stale. Run python3 scripts/check_site.py --fix.")
     if build_about_recognition_static_html(content) not in about_html:
@@ -2135,6 +2266,8 @@ def check_generated_files(content: dict) -> None:
         add_error("index.html Person/WebSite JSON-LD is stale. Run python3 scripts/check_site.py --fix.")
     if build_home_posts_static_html(content) not in index_html:
         add_error("index.html static latest posts are stale. Run python3 scripts/check_site.py --fix.")
+    if build_home_papers_static_html(content) not in index_html:
+        add_error("index.html static selected papers are stale. Run python3 scripts/check_site.py --fix.")
     for crawl_target in ["about.html", "speaking-media.html"]:
         if not re.search(rf'<a\b[^>]*href=["\']{re.escape(crawl_target)}["\']', index_html, re.I):
             add_error(f"index.html raw HTML should link directly to {crawl_target}.")
@@ -2183,7 +2316,7 @@ def check_generated_files(content: dict) -> None:
         post_path = ROOT / path
         if not post_path.exists():
             add_error(f"Missing generated blog page: {path}")
-        elif post_path.read_text(encoding="utf-8") != build_blog_post_html(post, published_blog_posts(content)):
+        elif not same_generated_page(post_path.read_text(encoding="utf-8"), build_blog_post_html(post, published_blog_posts(content))):
             add_error(f"Generated blog page is stale: {path}. Run python3 scripts/check_site.py --fix.")
         if sitemap and url not in sitemap:
             add_error(f"sitemap.xml is missing {url}")
@@ -2197,7 +2330,7 @@ def check_generated_files(content: dict) -> None:
         activity_page_path = ROOT / path
         if not activity_page_path.exists():
             add_error(f"Missing generated activity page: {path}")
-        elif activity_page_path.read_text(encoding="utf-8") != build_activity_html(activity):
+        elif not same_generated_page(activity_page_path.read_text(encoding="utf-8"), build_activity_html(activity)):
             add_error(f"Generated activity page is stale: {path}. Run python3 scripts/check_site.py --fix.")
         if sitemap and url not in sitemap:
             add_error(f"sitemap.xml is missing {url}")

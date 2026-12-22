@@ -14,13 +14,13 @@
     <meta property="og:description" content="陳思翰的研究方向：心血管與營養流行病學、心血管代謝健康、心臟衰竭、高血壓、鈉攝取、代謝體學與慢性病預防。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://shchen0603.github.io/Personal-Website/research.html">
-    <meta property="og:image" content="https://shchen0603.github.io/Personal-Website/assets/cardiovascular-epidemiology-hero-og.jpg">
+    <meta property="og:image" content="https://shchen0603.github.io/Personal-Website/assets/share-card.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=Noto+Sans+TC:wght@400;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="styles.css?v=20261223-redesign">
     <!-- Cloudflare Web Analytics -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"a8f57387064d4f27b1ba086354d6ac5f"}'></script>
     <!-- End Cloudflare Web Analytics -->
@@ -34,15 +34,14 @@
 
     <main id="main">
       <section class="page-hero compact">
-        <p class="eyebrow">Research</p>
-        <h1 class="reveal"><span data-lang="zh">研究</span><span data-lang="en">Research</span></h1>
-        <p class="reveal reveal-delay-1">
+        <h1><span data-lang="zh">研究</span><span data-lang="en">Research</span></h1>
+        <p>
           <span data-lang="zh">我的研究聚焦心血管代謝健康、心臟衰竭、高血壓、鈉攝取、血管風險、營養暴露與代謝體學，並重視可重現分析、臨床可解釋性與預防策略轉譯。</span><span data-lang="en">My research focuses on cardiometabolic health, heart failure, hypertension, sodium, vascular risk, nutritional exposures, and metabolomics, with an emphasis on reproducible analysis, clinical interpretability, and translation into prevention.</span>
         </p>
       </section>
 
       <section class="section research-layout" aria-label="研究內容">
-        <aside class="profile-panel reveal">
+        <aside class="profile-panel">
           <h2><span data-lang="zh">研究檔案</span><span data-lang="en">Research Profile</span></h2>
           <dl>
             <div>
@@ -74,8 +73,7 @@
         </aside>
 
         <div class="research-main">
-          <article class="research-block reveal">
-            <p class="eyebrow">Direction 01</p>
+          <article class="research-block">
             <h2><span data-lang="zh">心血管代謝健康與心臟衰竭</span><span data-lang="en">Cardiometabolic Health &amp; Heart Failure</span></h2>
             <p>
               <span data-lang="zh">肥胖、中央型脂肪、發炎、CKM 分期、心肌應變與心臟衰竭風險。</span><span data-lang="en">Obesity, central adiposity, inflammation, CKM staging, myocardial strain, and heart failure risk.</span>
@@ -88,8 +86,7 @@
             </p>
           </article>
 
-          <article class="research-block reveal">
-            <p class="eyebrow">Direction 02</p>
+          <article class="research-block">
             <h2><span data-lang="zh">高血壓、鈉攝取與血管風險</span><span data-lang="en">Hypertension, Sodium, and Vascular Risk</span></h2>
             <p>
               <span data-lang="zh">鹽敏感性、個人化血壓–鈉反應、夜間高血壓與血流動力學。</span><span data-lang="en">Salt sensitivity, personalized BP-sodium response, nocturnal hypertension, and hemodynamics.</span>
@@ -99,8 +96,7 @@
             </p>
           </article>
 
-          <article class="research-block reveal">
-            <p class="eyebrow">Direction 03</p>
+          <article class="research-block">
             <h2><span data-lang="zh">營養、代謝體學與慢性病</span><span data-lang="en">Nutrition, Metabolomics, and Chronic Disease</span></h2>
             <p>
               <span data-lang="zh">飲食型態、超加工食品分類、代謝體特徵與心血管代謝結局。</span><span data-lang="en">Dietary patterns, UPF subclassification, metabolomic profiling, and cardiometabolic outcomes.</span>
@@ -113,43 +109,26 @@
       </section>
 
       <section class="section publication-section" aria-labelledby="publications-title">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Publications</p>
-          <h2 id="publications-title"><span data-lang="zh">完整著作清單</span><span data-lang="en">Full publication list</span></h2>
-          <p>
-            <span data-lang="zh">完整清單收錄已發表著作與 DOI 連結，並保留最新研究成果作為研究脈絡的入口。</span><span data-lang="en">The full list collects published work with DOI links, with the most recent output as an entry point into the broader research context.</span>
-          </p>
+        <div class="section-heading section-heading-row">
+          <h2 id="publications-title"><span data-lang="zh">代表著作</span><span data-lang="en">Featured publication</span></h2>
+          <a class="section-more" href="publications.html"><span data-lang="zh">所有著作</span><span data-lang="en">All publications</span></a>
         </div>
         <div class="publication-list" data-render="featured-publications">
-          <article class="publication-item">
+        <!-- RESEARCH FEATURED STATIC START -->
+          <article class="publication-item" data-publication-item data-tags="meta-analysis hypertension nutrition">
             <p class="publication-year">2026</p>
             <div>
-              <h3><a href="https://doi.org/10.1161/HYPERTENSIONAHA.126.27410" rel="noreferrer">Clinical Modifiers of Salt Sensitivity: A Metaregression and Risk Translation Study</a></h3>
-              <p class="publication-summary">Across 160 studies with 16,443 participants, age and baseline systolic blood pressure were the strongest modifiers of salt sensitivity, producing a 15-fold gradient in the estimated number needed to restrict sodium intake to prevent one cardiovascular event.</p>
+              <h3><a href="https://doi.org/10.1161/HYPERTENSIONAHA.126.27410" rel="noreferrer">Clinical Modifiers of Salt Sensitivity: A Meta-Regression and Risk Translation Study</a></h3>
+              <div class="author-role-badges" aria-label="作者身份"><span class="author-role-badge author-role-first"><span data-lang="zh">第一作者</span><span data-lang="en">First author</span></span></div>
               <p class="publication-authors"><strong>Szu-Han Chen</strong>, Chih-Yu Yeh, Yu-Pan Chiang-Lin, Chi-Jung Huang, Shao-Yuan Chuang, Chih-Cheng Wu, Wen-Harn Pan, Yuan Ma, Liming Liang, Hao-Min Cheng.</p>
-              <p class="publication-venue">Hypertension. Published online July 23, 2026.</p>
+              <p class="publication-venue">Hypertension. 2026;83(9):e27410.</p>
               <p class="publication-doi">DOI: 10.1161/HYPERTENSIONAHA.126.27410</p>
-              <div class="publication-tags" aria-label="著作標籤">
-                <span class="tag-button tag-static">Meta-analysis</span>
-                <span class="tag-button tag-static">Hypertension</span>
-                <span class="tag-button tag-static">Nutrition</span>
-              </div>
-              <div class="publication-links" aria-label="著作連結">
-                <a href="https://doi.org/10.1161/HYPERTENSIONAHA.126.27410" rel="noreferrer">DOI</a>
-              </div>
+              <p class="publication-summary">Across 160 studies with 16,443 participants, age and baseline systolic blood pressure were the strongest modifiers of salt sensitivity, producing a 15-fold gradient in the estimated number needed to restrict sodium intake to prevent one cardiovascular event.</p>
+              <p class="publication-explainer"><a href="posts/2026-10-23-salt-sensitivity.html"><span data-lang="zh">中文白話解讀</span><span data-lang="en">Plain-language explainer (in Chinese)</span></a></p>
+              <div class="publication-tags" aria-label="著作標籤"><span class="tag-button tag-static">Meta-analysis</span><span class="tag-button tag-static">Hypertension</span><span class="tag-button tag-static">Nutrition</span></div>
             </div>
           </article>
-          <article class="publication-item publication-cta">
-            <p class="publication-year">All</p>
-            <div>
-              <h3><a href="publications.html">View all publications</a></h3>
-              <p>完整清單包含目前 ORCID public record 中的已發表著作，並依年份排序。</p>
-              <div class="publication-links" aria-label="著作連結">
-                <a href="publications.html">Publications</a>
-                <a href="https://orcid.org/0009-0006-4557-9097" rel="noreferrer">ORCID</a>
-              </div>
-            </div>
-          </article>
+        <!-- RESEARCH FEATURED STATIC END -->
         </div>
       </section>
     </main>
@@ -158,7 +137,7 @@
 
     <button class="back-to-top" data-back-to-top aria-label="回到頂部" title="回到頂部">↑</button>
 
-    <script src="site-config.js"></script>
-    <script src="script.js"></script>
+    <script src="site-config.js?v=20261223-redesign"></script>
+    <script src="script.js?v=20261223-redesign"></script>
   </body>
 </html>

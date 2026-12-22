@@ -27,71 +27,83 @@ const SITE_FOOTER_LINKS = SITE_CONFIG.footerLinks || [
 // Bilingual inline helper: emits both languages, CSS shows the active one.
 const bi = (zh, en) => `<span data-lang="zh">${zh}</span><span data-lang="en">${en}</span>`;
 
+const ICONS = {
+  sun: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"></path></svg>',
+  moon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2Z"></path></svg>'
+};
+
 const renderSiteChrome = () => {
   const header = document.querySelector("header.site-header[data-header]");
   const footer = document.querySelector("footer.site-footer[data-footer]");
   const currentPage = document.body?.dataset?.page || "";
   const base = document.body?.dataset?.basePath || header?.dataset?.siteHeaderBase || "";
   const resolve = (href) => (/^https?:\/\//.test(href) || href.startsWith("mailto:") ? href : `${base}${href}`);
+  const renderLink = (link) => link.external
+    ? `<li><a href="${link.href}" rel="noreferrer">${link.label}</a></li>`
+    : `<li><a href="${resolve(link.href)}">${bi(link.zh || link.label, link.label)}</a></li>`;
 
   if (header) {
-    const taglineEn = header.dataset.tagline || "Cardiovascular & Nutritional Epidemiology";
-    const taglineZh = header.dataset.taglineZh || "心血管與營養流行病學";
     const navHtml = SITE_NAV_ITEMS.map((item) => {
-      const isCurrent = item.page === currentPage;
-      const aria = isCurrent ? ' aria-current="page"' : "";
+      const aria = item.page === currentPage ? ' aria-current="page"' : "";
+      const cta = item.cta ? ' class="nav-cta"' : "";
 
-      return `<a href="${resolve(item.href)}"${aria}>${bi(item.zh || item.label, item.label)}</a>`;
+      return `<a href="${resolve(item.href)}"${cta}${aria}>${bi(item.zh || item.label, item.label)}</a>`;
     }).join("\n        ");
 
     header.innerHTML = `
-      <a class="brand" href="${resolve("index.html")}" aria-label="回到首頁 / Home">
-        <span class="brand-mark" aria-hidden="true">SC</span>
-        <span class="brand-text">
-          <strong>陳思翰 · Szu-Han Chen</strong>
-          <span>${bi(taglineZh, taglineEn)}</span>
-        </span>
+      <a class="brand" href="${resolve("index.html")}" aria-label="陳思翰 Szu-Han Chen，回到首頁 / Home">
+        <span class="brand-name">陳思翰</span>
+        <span class="brand-latin">Szu-Han Chen</span>
       </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-line"></span>
-        <span class="nav-toggle-line"></span>
-        <span class="nav-toggle-line"></span>
-        <span class="sr-only">${bi("開合選單", "Toggle menu")}</span>
-      </button>
-      <nav class="site-nav" id="site-nav" data-nav>
+      <nav class="site-nav" id="site-nav" data-nav aria-label="主選單 / Main navigation">
         ${navHtml}
       </nav>
       <div class="header-controls">
-        <button class="lang-toggle" type="button" data-lang-toggle aria-label="切換語言 / Switch language" title="切換語言 / Switch language">${bi("EN", "中")}</button>
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切換深色模式 / Toggle dark mode" title="切換深色模式 / Toggle dark mode">☀</button>
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="切換語言 / Switch language" title="切換語言 / Switch language">${bi("EN", "中文")}</button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切換深色模式 / Toggle dark mode" title="切換深色模式 / Toggle dark mode">${ICONS.sun}</button>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+          <span class="sr-only">${bi("開合選單", "Toggle menu")}</span>
+        </button>
       </div>
     `;
   }
 
   if (footer) {
-    const linksHtml = SITE_FOOTER_LINKS.map((link) => {
-      if (link.external) {
-        return `<a href="${link.href}" rel="noreferrer">${link.label}</a>`;
-      }
-
-      return `<a href="${resolve(link.href)}">${bi(link.zh || link.label, link.label)}</a>`;
-    }).join("\n        ");
+    const pageLinks = SITE_FOOTER_LINKS.filter((link) => !link.external).map(renderLink).join("");
+    const profileLinks = SITE_FOOTER_LINKS.filter((link) => link.external).map(renderLink).join("");
 
     footer.innerHTML = `
-      <div class="footer-brand">
-        <strong>陳思翰 Szu-Han Chen</strong>
-        <p>${bi(
-          "國立陽明交通大學醫學系學生，哈佛大學陳曾熙公共衛生學院研究合作者；研究聚焦心臟衰竭、高血壓與心血管代謝風險的交會。",
-          "MD candidate at National Yang Ming Chiao Tung University and research collaborator at Harvard T.H. Chan School of Public Health. Cardiovascular and nutritional epidemiology researcher working at the intersection of heart failure, hypertension, and cardiometabolic risk."
-        )}</p>
-        <p>© <span data-year></span> 陳思翰 Szu-Han Chen. ${bi(
-          '網誌文章採 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" rel="license noreferrer">CC BY-NC 4.0</a> 授權，歡迎註明出處後用於教學；其餘內容保留所有權利。',
-          'Blog posts are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noreferrer">CC BY-NC 4.0</a>; all other content, all rights reserved.'
-        )}</p>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <p class="footer-name">陳思翰 <span>Szu-Han Chen</span></p>
+          <p>${bi(
+            "國立陽明交通大學醫學系學生，哈佛大學陳曾熙公共衛生學院研究合作者。研究心血管與營養流行病學。",
+            "MD candidate at National Yang Ming Chiao Tung University and research collaborator at Harvard T.H. Chan School of Public Health, working in cardiovascular and nutritional epidemiology."
+          )}</p>
+        </div>
+        <nav class="footer-column" aria-label="網站頁面 / Site pages">
+          <p class="footer-heading">${bi("網站", "Site")}</p>
+          <ul class="footer-links footer-links-pages">${pageLinks}</ul>
+        </nav>
+        <nav class="footer-column" aria-label="學術檔案 / Academic profiles">
+          <p class="footer-heading">${bi("學術檔案", "Profiles")}</p>
+          <ul class="footer-links">${profileLinks}</ul>
+        </nav>
+        <div class="footer-column">
+          <p class="footer-heading">${bi("聯絡", "Contact")}</p>
+          <ul class="footer-links">
+            <li><a href="mailto:szuhanchen930603@gmail.com">szuhanchen930603@gmail.com</a></li>
+            <li><a href="${resolve("assets/cv.pdf")}">${bi("下載 CV（PDF）", "Download CV (PDF)")}</a></li>
+            <li><a href="${resolve("feed.xml")}">${bi("RSS 訂閱", "RSS feed")}</a></li>
+          </ul>
+        </div>
       </div>
-      <nav class="footer-links" aria-label="Footer navigation">
-        ${linksHtml}
-      </nav>
+      <p class="footer-legal">© <span data-year></span> 陳思翰 Szu-Han Chen. ${bi(
+        '網誌文章採 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" rel="license noreferrer">CC BY-NC 4.0</a> 授權，歡迎註明出處後用於教學；其餘內容保留所有權利。',
+        'Blog posts are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noreferrer">CC BY-NC 4.0</a>; all other content, all rights reserved.'
+      )}</p>
     `;
   }
 };
@@ -840,11 +852,11 @@ const renderAuthorRoleBadges = (publication) => {
   const badges = [];
 
   if (publication.firstAuthor) {
-    badges.push('<span class="author-role-badge author-role-first" title="First author">First author</span>');
+    badges.push('<span class="author-role-badge author-role-first"><span data-lang="zh">第一作者</span><span data-lang="en">First author</span></span>');
   }
 
   if (publication.correspondingAuthor) {
-    badges.push('<span class="author-role-badge author-role-corresponding" title="Corresponding author">Corresponding author</span>');
+    badges.push('<span class="author-role-badge author-role-corresponding"><span data-lang="zh">通訊作者</span><span data-lang="en">Corresponding author</span></span>');
   }
 
   return badges.length
@@ -859,7 +871,8 @@ const getDoiText = (value = "") =>
     .replace(/^doi:\s*/i, "");
 
 const renderPublicationItem = (publication, options = {}) => {
-  const link = publication.doi || publication.href || "#";
+  const link = publication.doi || publication.href || "";
+  const title = escapeHTML(publication.title || "");
   const tags = normalizeList(publication.tags);
   const tagMarkup = tags.length
     ? `<div class="publication-tags" aria-label="著作標籤">${renderTags(tags, { interactive: options.interactiveTags !== false })}</div>`
@@ -883,7 +896,7 @@ const renderPublicationItem = (publication, options = {}) => {
     <article class="publication-item${options.cta ? " publication-cta" : ""}"${itemAttributes}>
       <p class="publication-year">${escapeHTML(publication.year || "")}</p>
       <div>
-        <h3><a href="${escapeHTML(link)}" rel="noreferrer">${escapeHTML(publication.title || "")}</a></h3>
+        <h3>${link ? `<a href="${escapeHTML(link)}" rel="noreferrer">${title}</a>` : title}</h3>
         ${authorBadges}
         ${publication.authors ? `<p class="publication-authors">${renderAuthorListWithEmphasis(publication.authors)}</p>` : ""}
         ${publication.venue ? `<p class="publication-venue">${escapeHTML(publication.venue)}</p>` : ""}
@@ -916,7 +929,7 @@ const getPublicationGroups = (publications) => {
 const renderPublicationGroup = (group) => `
   <section class="publication-group" data-publication-group data-publication-group-slug="${escapeHTML(group.slug)}">
     <div class="publication-group-heading">
-      <h3>${escapeHTML(group.label)}</h3>
+      <h3>${bi(escapeHTML(group.zh || group.label), escapeHTML(group.label))}</h3>
       ${group.slug === "published-conference-abstracts" ? `<p class="publication-group-note">${bi("於學術會議發表的摘要（非同儕審查全文）。", "Conference abstracts presented at scientific meetings (not peer-reviewed full papers).")}</p>` : ""}
     </div>
     <div class="publication-list">
@@ -928,7 +941,7 @@ const renderPublicationGroup = (group) => `
 const renderItemLinks = (item) => {
   const links = normalizeList(item?.links)
     .filter((link) => link && link.href)
-    .map((link) => `<a href="${escapeHTML(link.href)}" rel="noreferrer">${escapeHTML(link.label || "Source")}</a>`)
+    .map((link) => `<a href="${escapeHTML(link.href)}" rel="noreferrer">${biOptional(link.labelZh, link.label || "Source")}</a>`)
     .join("");
 
   return links ? `<div class="publication-links">${links}</div>` : "";
@@ -936,7 +949,7 @@ const renderItemLinks = (item) => {
 
 const renderHonorItem = (item) => `
   <article class="honor-item">
-    <p class="honor-year">${escapeHTML(getHonorDateLabel(item))}</p>
+    <p class="honor-year">${biOptional(item.dateLabelZh, getHonorDateLabel(item))}</p>
     <div>
       <h3>${escapeHTML(item.title || "")}</h3>
       <p>${escapeHTML(item.description || "")}</p>
@@ -951,19 +964,21 @@ const getAwardScope = (item) =>
 const getAwardGroups = (awards = []) => [
   {
     scope: "international",
-    label: "International Awards",
+    label: "International awards",
+    zh: "國際獎項",
     items: awards.filter((award) => getAwardScope(award) === "international")
   },
   {
     scope: "domestic",
-    label: "Domestic Awards",
+    label: "Domestic awards",
+    zh: "國內獎項",
     items: awards.filter((award) => getAwardScope(award) === "domestic")
   }
 ].filter((group) => group.items.length);
 
 const renderAwardGroup = (group) => `
   <section class="honor-award-group" data-award-scope="${escapeHTML(group.scope)}">
-    <h3>${escapeHTML(group.label)}</h3>
+    <h3>${bi(group.zh, group.label)}</h3>
     <div class="honor-list">
       ${group.items.map(renderHonorItem).join("")}
     </div>
@@ -1024,8 +1039,9 @@ const setupHonorsLoadMore = () => {
         });
         syncAwardGroups();
 
-        button.textContent = expanded ? "show less..." : "load more...";
-        button.setAttribute("aria-label", expanded ? "Show fewer items" : `Load ${hiddenCount} more items`);
+        button.innerHTML = expanded
+          ? bi("收合", "Show fewer")
+          : bi(`顯示其餘 ${hiddenCount} 項`, `Show ${hiddenCount} more`);
         button.setAttribute("aria-expanded", String(expanded));
         container.dataset.honorsExpanded = String(expanded);
       };
@@ -1041,28 +1057,70 @@ const setupHonorsLoadMore = () => {
   });
 };
 
-const renderHomeHighlight = (highlight, index) => {
-  const delayClass = index === 1 ? " reveal-delay-1" : index === 2 ? " reveal-delay-2" : index >= 3 ? " reveal-delay-3" : "";
-  const title = escapeHTML(highlight.title || "");
+// Home highlights may carry optional Chinese text (metaZh, titleZh, descriptionZh).
+// "Series 08 | Title" gets its series name on a line of its own.
+const renderArticleTitle = (title) => {
+  const [series, ...rest] = String(title).split(" | ");
+
+  return rest.length
+    ? `<span class="title-series">${escapeHTML(series)}<span class="sr-only"> | </span></span>${escapeHTML(rest.join(" | "))}`
+    : escapeHTML(title);
+};
+
+const biOptional = (zh, en) => (zh ? bi(escapeHTML(zh), escapeHTML(en || "")) : escapeHTML(en || ""));
+
+const renderHomeHighlight = (highlight) => {
+  const title = biOptional(highlight.titleZh, highlight.title);
   const href = String(highlight.href || "").trim();
   const heading = href
     ? `<h3><a href="${escapeHTML(href)}" rel="noreferrer">${title}</a></h3>`
     : `<h3>${title}</h3>`;
 
   return `
-    <article class="highlight-card reveal${delayClass}">
-      <p class="timeline-meta">${escapeHTML(highlight.meta || "")}</p>
+    <article class="highlight-card">
+      <p class="timeline-meta">${biOptional(highlight.metaZh, highlight.meta)}</p>
       ${heading}
-      <p>${escapeHTML(highlight.description || "")}</p>
+      <p>${biOptional(highlight.descriptionZh, highlight.description)}</p>
       ${renderItemLinks(highlight)}
     </article>
   `;
 };
 
+const HOME_PAPER_LIMIT = 5;
+
+const getFeaturedPublication = (publications) =>
+  publications.find((publication) => publication.featured) || publications[0];
+
+// The featured paper has its own section on the home page, so it is left out here.
+const getHomeHighlights = (highlights, publications) => {
+  const featuredUrl = getFeaturedPublication(publications)?.doi;
+
+  return highlights.filter((highlight) => !highlight.href || highlight.href !== featuredUrl);
+};
+
+const getHomePapers = (publications) => {
+  const featured = getFeaturedPublication(publications);
+
+  return publications
+    .filter((publication) => publication !== featured
+      && publication.firstAuthor
+      && publication.doi
+      && getPublicationCategory(publication).slug === "journal-publications")
+    .slice(0, HOME_PAPER_LIMIT);
+};
+
+const renderHomePaper = (publication) => `
+  <article class="paper-row">
+    <p class="paper-venue"><em>${escapeHTML(String(publication.venue || "").split(". ")[0])}</em> <span>${escapeHTML(publication.year || "")}</span></p>
+    <h3><a href="${escapeHTML(publication.doi)}" rel="noreferrer">${escapeHTML(publication.title || "")}</a></h3>
+    ${publication.explainer ? `<p class="publication-explainer"><a href="${escapeHTML(publication.explainer)}">${bi("中文白話解讀", "Plain-language explainer (in Chinese)")}</a></p>` : ""}
+  </article>
+`;
+
 const renderMediaCoverageItem = (item) => {
   const links = normalizeList(item.links)
     .map((link) => {
-      const label = escapeHTML(link.label || "Coverage");
+      const label = biOptional(link.labelZh, link.label || "Coverage");
       const href = String(link.href || "").trim();
 
       if (!href) {
@@ -1086,7 +1144,7 @@ const renderMediaCoverageItem = (item) => {
 
 const renderServiceCard = (item) => {
   const links = normalizeList(item.links)
-    .map((link) => `<a href="${escapeHTML(link.href || "#")}" rel="noreferrer">${escapeHTML(link.label || "Link")}</a>`)
+    .map((link) => `<a href="${escapeHTML(link.href || "#")}" rel="noreferrer">${biOptional(link.labelZh, link.label || "Link")}</a>`)
     .join("");
   const items = normalizeList(item.items)
     .map((entry) => {
@@ -1398,7 +1456,7 @@ const renderBlogPost = (content) => {
   if (!post) {
     container.innerHTML = `
       <header class="article-header">
-        <a class="back-link" href="blog.html">${bi("回到網誌", "Back to Blog")}</a>
+        <a class="back-link" href="blog.html">${bi("所有文章", "All posts")}</a>
         <p class="post-category">Blog</p>
         <h1>${bi("找不到這篇文章", "Post not found")}</h1>
         <p class="article-dek">${bi("這篇文章可能尚未發布，或網址中的 id 不正確。", "This post may not be published yet, or the id in the URL is incorrect.")}</p>
@@ -1415,7 +1473,7 @@ const renderBlogPost = (content) => {
     : `${SITE_ORIGIN}/blog.html`;
   const ogImage = post.image
     ? (/^https?:\/\//.test(post.image) ? post.image : `${SITE_ORIGIN}/${post.image.replace(/^\//, "")}`)
-    : `${SITE_ORIGIN}/assets/cardiovascular-epidemiology-hero-og.jpg`;
+    : `${SITE_ORIGIN}/assets/share-card.jpg`;
 
   updateSocialMeta({
     title: fullTitle,
@@ -1471,9 +1529,9 @@ const renderBlogPost = (content) => {
 
   container.innerHTML = `
     <header class="article-header">
-      <a class="back-link" href="blog.html">${bi("回到網誌", "Back to Blog")}</a>
+      <a class="back-link" href="blog.html">${bi("所有文章", "All posts")}</a>
       <p class="post-category">${escapeHTML(post.dateLabel || post.date || "")}</p>
-      <h1>${escapeHTML(post.title || "")}</h1>
+      <h1>${renderArticleTitle(post.title || "")}</h1>
       <p class="article-dek">${renderTextWithBreaks(post.excerpt || "")}</p>
     </header>
     <div class="article-body">
@@ -1498,7 +1556,7 @@ const renderActivityPost = (content) => {
   if (!activity) {
     container.innerHTML = `
       <header class="article-header">
-        <a class="back-link" href="activities.html">${bi("回到活動", "Back to Activities")}</a>
+        <a class="back-link" href="activities.html">${bi("所有活動", "All activities")}</a>
         <p class="post-category">Activities</p>
         <h1>${bi("找不到這篇活動紀錄", "Activity not found")}</h1>
         <p class="article-dek">${bi("這篇活動紀錄可能尚未發布，或網址中的 id 不正確。", "This activity may not be published yet, or the id in the URL is incorrect.")}</p>
@@ -1513,7 +1571,7 @@ const renderActivityPost = (content) => {
   const activityCanonical = `${SITE_ORIGIN}/${getActivityHref(activity)}`;
   const activityOgImage = activity.image
     ? (/^https?:\/\//.test(activity.image) ? activity.image : `${SITE_ORIGIN}/${activity.image.replace(/^\//, "")}`)
-    : `${SITE_ORIGIN}/assets/cardiovascular-epidemiology-hero-og.jpg`;
+    : `${SITE_ORIGIN}/assets/share-card.jpg`;
 
   updateSocialMeta({
     title: fullActivityTitle,
@@ -1549,7 +1607,7 @@ const renderActivityPost = (content) => {
 
   container.innerHTML = `
     <header class="article-header">
-      <a class="back-link" href="activities.html">${bi("回到活動", "Back to Activities")}</a>
+      <a class="back-link" href="activities.html">${bi("所有活動", "All activities")}</a>
       <p class="post-category">${escapeHTML(dateLabel ? `${dateLabel} · ${compactMeta}` : compactMeta)}</p>
       <h1>${escapeHTML(activity.title || "")}</h1>
       <p class="article-dek">${renderTextWithBreaks(activity.summary || "")}</p>
@@ -1560,6 +1618,8 @@ const renderActivityPost = (content) => {
     </div>
   `;
 };
+
+const PUBLICATION_TAG_GROUP_LABELS_ZH = { "Study Design": "研究設計", Topics: "主題" };
 
 const getPublicationTagFilters = (publications) => {
   const preferredOrder = [
@@ -1589,7 +1649,7 @@ const getPublicationTagFilters = (publications) => {
       const normalized = normalizePublicationTag(tag);
 
       if (normalized && !tags.has(normalized.slug)) {
-        tags.set(normalized.slug, normalized);
+        tags.set(normalized.slug, { ...normalized, slugs: [normalized.slug] });
       }
     });
   });
@@ -1601,7 +1661,19 @@ const getPublicationTagFilters = (publications) => {
     .filter((tag) => !preferredOrder.includes(tag.slug))
     .sort((first, second) => first.label.localeCompare(second.label));
 
-  return [...ordered, ...remaining];
+  // Several slugs can share one label (for example two kinds of meta-analysis).
+  // Visitors should see that label once, and the button should match every slug.
+  return [...ordered, ...remaining].reduce((merged, tag) => {
+    const existing = merged.find((item) => item.label === tag.label && item.group === tag.group);
+
+    if (existing) {
+      existing.slugs.push(...tag.slugs);
+    } else {
+      merged.push(tag);
+    }
+
+    return merged;
+  }, []);
 };
 
 const getPublicationTagFilterGroups = (publications) => {
@@ -1643,12 +1715,19 @@ const renderContent = (content) => {
 
   document.querySelectorAll("[data-render='home-highlights']").forEach((container) => {
     if (homeHighlights.length) {
-      container.innerHTML = homeHighlights.map(renderHomeHighlight).join("");
+      container.innerHTML = getHomeHighlights(homeHighlights, publications).map(renderHomeHighlight).join("");
     }
   });
+  document.querySelectorAll("[data-render='home-papers']").forEach((container) => {
+    container.innerHTML = getHomePapers(publications).map(renderHomePaper).join("");
+  });
+
+  const journalPublications = publications
+    .filter((publication) => getPublicationCategory(publication).slug === "journal-publications");
   const stats = {
     publications: publications.length,
-    journalArticles: publications.filter((publication) => getPublicationCategory(publication).slug === "journal-publications").length,
+    journalArticles: journalPublications.length,
+    firstAuthorArticles: journalPublications.filter((publication) => publication.firstAuthor).length,
     awards: awardHonors.length,
     appearances: talkHonors.length + presentationHonors.length + posterHonors.length,
     activities: activities.length
@@ -1735,7 +1814,6 @@ const renderContent = (content) => {
     const value = Number(stats[key]);
 
     if (!Number.isNaN(value)) {
-      element.dataset.count = String(value);
       element.textContent = String(value);
     }
   });
@@ -1752,10 +1830,10 @@ const renderContent = (content) => {
     const groups = getPublicationTagFilterGroups(publications);
     const filterGroups = groups.map((group) => `
       <div class="publication-filter-group">
-        <p>${escapeHTML(group.label)}</p>
+        <p>${bi(PUBLICATION_TAG_GROUP_LABELS_ZH[group.label] || escapeHTML(group.label), escapeHTML(group.label))}</p>
         <div>
           <button class="tag-button is-active" type="button" data-publication-filter-group="${escapeHTML(group.key)}" data-publication-filter="all" aria-pressed="true">${bi("全部", "All")}</button>
-          ${group.tags.map((tag) => `<button class="tag-button" type="button" data-publication-filter-group="${escapeHTML(group.key)}" data-publication-filter="${escapeHTML(tag.slug)}" aria-pressed="false">${escapeHTML(tag.label)}</button>`).join("")}
+          ${group.tags.map((tag) => `<button class="tag-button" type="button" data-publication-filter-group="${escapeHTML(group.key)}" data-publication-filter="${escapeHTML(tag.slugs.join(" "))}" aria-pressed="false">${escapeHTML(tag.label)}</button>`).join("")}
         </div>
       </div>
     `);
@@ -1768,24 +1846,8 @@ const renderContent = (content) => {
   });
 
   document.querySelectorAll("[data-render='featured-publications']").forEach((container) => {
-    const featured = publications.find((publication) => publication.featured) || publications[0];
-    const items = featured ? [renderPublicationItem(featured, { interactiveTags: false })] : [];
-
-    items.push(`
-      <article class="publication-item publication-cta">
-        <p class="publication-year">All</p>
-        <div>
-          <h3><a href="publications.html">${bi("查看完整著作清單", "View all publications")}</a></h3>
-          <p>${bi("完整清單收錄目前 ORCID public record 中的已發表著作，依年份排序並以主題標籤整理。", "The full list includes peer-reviewed work in my ORCID public record, ordered by year and organized by topic tags.")}</p>
-          <div class="publication-links" aria-label="著作連結">
-            <a href="publications.html">Publications</a>
-            <a href="https://orcid.org/0009-0006-4557-9097" rel="noreferrer">ORCID</a>
-          </div>
-        </div>
-      </article>
-    `);
-
-    container.innerHTML = items.join("");
+    const featured = getFeaturedPublication(publications);
+    container.innerHTML = featured ? renderPublicationItem(featured, { interactiveTags: false }) : "";
   });
 
   document.querySelectorAll("[data-render='about-publications']").forEach((container) => {
@@ -1865,7 +1927,7 @@ const renderContent = (content) => {
   });
 
   document.querySelectorAll("[data-render='home-posts']").forEach((container) => {
-    container.innerHTML = publishedPosts.slice(0, 2).map(renderHomePostCard).join("");
+    container.innerHTML = publishedPosts.slice(0, 3).map(renderHomePostCard).join("");
   });
 
   renderBlogPost(content);
@@ -1873,7 +1935,6 @@ const renderContent = (content) => {
   setupPublicationFilters();
   setupBlogFilters();
   setupHonorsLoadMore();
-  setupScrollReveal();
 };
 
 const setupBlogFilters = () => {
@@ -1977,8 +2038,9 @@ const setupPublicationFilters = () => {
     publicationItems.forEach((item) => {
       const tags = (item.dataset.tags || "").split(" ");
       const text = item.textContent.toLowerCase();
-      const matchesStudyDesign = publicationState.studyDesign === "all" || tags.includes(publicationState.studyDesign);
-      const matchesTopic = publicationState.topics === "all" || tags.includes(publicationState.topics);
+      const matchesTag = (filter) => filter === "all" || filter.split(" ").some((slug) => tags.includes(slug));
+      const matchesStudyDesign = matchesTag(publicationState.studyDesign);
+      const matchesTopic = matchesTag(publicationState.topics);
       const matchesQuery = !publicationState.query || text.includes(publicationState.query);
       const isVisible = matchesStudyDesign && matchesTopic && matchesQuery;
 
@@ -2067,7 +2129,7 @@ const setupThemeToggle = () => {
   const updateIcon = () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     toggles.forEach((btn) => {
-      btn.textContent = isDark ? "☾" : "☀";
+      btn.innerHTML = isDark ? ICONS.moon : ICONS.sun;
     });
   };
   updateIcon();
@@ -2121,73 +2183,6 @@ const setupLangToggle = () => {
 };
 setupLangToggle();
 
-// ===== Scroll Reveal Animations =====
-let scrollRevealObserver = null;
-
-const showRevealElement = (element) => {
-  element.classList.add("is-visible");
-
-  if (element.dataset.revealReadyBound === "true") {
-    return;
-  }
-
-  element.dataset.revealReadyBound = "true";
-
-  let readyTimer = 0;
-
-  const markReady = () => {
-    element.classList.add("reveal-ready");
-    element.removeEventListener("transitionend", handleTransitionEnd);
-
-    if (readyTimer) {
-      window.clearTimeout(readyTimer);
-    }
-  };
-
-  const handleTransitionEnd = (event) => {
-    if (event.target === element && (event.propertyName === "opacity" || event.propertyName === "transform")) {
-      markReady();
-    }
-  };
-
-  element.addEventListener("transitionend", handleTransitionEnd);
-  readyTimer = window.setTimeout(markReady, 1300);
-};
-
-const setupScrollReveal = () => {
-  const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (prefersReduced) {
-    document.querySelectorAll(".reveal").forEach((el) => {
-      el.classList.add("is-visible", "reveal-ready");
-    });
-    return;
-  }
-
-  if (!scrollRevealObserver) {
-    scrollRevealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            showRevealElement(entry.target);
-            scrollRevealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-  }
-
-  document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => {
-    if (el.dataset.revealBound === "true") {
-      return;
-    }
-
-    el.dataset.revealBound = "true";
-    scrollRevealObserver.observe(el);
-  });
-};
-setupScrollReveal();
-
 // ===== Back to Top Button =====
 const setupBackToTop = () => {
   const btn = document.querySelector("[data-back-to-top]");
@@ -2203,45 +2198,93 @@ const setupBackToTop = () => {
 };
 setupBackToTop();
 
-// ===== Publication Search =====
-// ===== Stat Counter Animation =====
-const setupStatCounters = () => {
-  const counters = document.querySelectorAll("[data-count]");
-  if (!counters.length) return;
-  const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const animate = (el) => {
-    const target = parseInt(el.dataset.count, 10);
-    if (prefersReduced || isNaN(target)) {
-      el.textContent = target;
-      return;
-    }
-    let current = 0;
-    const step = Math.max(1, Math.ceil(target / 30));
-    const interval = setInterval(() => {
-      current += step;
-      if (current >= target) {
-        current = target;
-        clearInterval(interval);
-      }
-      el.textContent = current;
-    }, 40);
+// ===== Article pages: reading time and table of contents =====
+const TOC_MIN_HEADINGS = 3;
+
+const setupArticleReading = () => {
+  const article = document.querySelector("[data-page='blog'] .article");
+  const body = article?.querySelector(".article-body");
+
+  if (!body) {
+    return;
+  }
+
+  const text = body.textContent || "";
+  const chineseCharacters = (text.match(/[\u3400-\u9fff]/g) || []).length;
+  const otherWords = (text.match(/[A-Za-z0-9]+(?:[-'.][A-Za-z0-9]+)*/g) || []).length;
+  const minutes = Math.max(1, Math.round(chineseCharacters / 400 + otherWords / 220));
+  const meta = article.querySelector(".article-header .post-category");
+
+  if (meta) {
+    meta.insertAdjacentHTML("beforeend", `<span class="reading-time">${bi(`閱讀約 ${minutes} 分鐘`, `${minutes} min read`)}</span>`);
+  }
+
+  const headings = [...body.querySelectorAll("h2")];
+
+  if (headings.length < TOC_MIN_HEADINGS) {
+    return;
+  }
+
+  headings.forEach((heading, index) => {
+    heading.id = heading.id || `section-${index + 1}`;
+  });
+
+  const toc = document.createElement("nav");
+
+  toc.className = "article-toc";
+  toc.setAttribute("aria-label", "本文目錄 / Contents");
+  toc.innerHTML = `
+    <details>
+      <summary>${bi("本文目錄", "Contents")}</summary>
+      <ol>${headings.map((heading) => `<li><a href="#${heading.id}">${escapeHTML(heading.textContent.trim())}</a></li>`).join("")}</ol>
+    </details>
+  `;
+  article.classList.add("has-toc");
+  body.before(toc);
+
+  // Beside the text on wide screens (always open), a closed summary above it otherwise.
+  const details = toc.querySelector("details");
+  const wide = matchMedia("(min-width: 1200px)");
+  const syncOpen = () => {
+    details.open = wide.matches;
   };
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animate(entry.target);
-          observer.unobserve(entry.target);
-        }
+
+  syncOpen();
+  wide.addEventListener("change", syncOpen);
+  toc.addEventListener("click", (event) => {
+    if (!wide.matches && event.target.closest("a")) {
+      details.open = false;
+    }
+  });
+
+  const links = [...toc.querySelectorAll("a")];
+  const markCurrent = () => {
+    const passed = headings.filter((heading) => heading.getBoundingClientRect().top < 140).length;
+
+    links.forEach((link, index) => {
+      if (index === passed - 1) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+  let frame = 0;
+
+  window.addEventListener("scroll", () => {
+    if (!frame) {
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        markCurrent();
       });
-    },
-    { threshold: 0.5 }
-  );
-  counters.forEach((el) => observer.observe(el));
+    }
+  }, { passive: true });
+  markCurrent();
 };
+
 loadSiteContent().finally(() => {
+  setupArticleReading();
   renderArticleMath();
-  setupStatCounters();
 });
 
 // Lightweight YouTube embed: show the thumbnail first and load the

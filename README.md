@@ -129,6 +129,16 @@ posts/<id>.html
 
 `speaking/` 底下的三個頁面（醫學生與醫學院、學會醫院與研究單位、媒體）是手寫的 HTML，不由產生器管理，要改講題或邀請說明時直接編輯檔案即可。演講頁（`speaking-media.html`）的三張客群卡片連到這些頁面；新增頁面時，記得把路徑加進 `scripts/check_site.py` 的 `BASE_PAGES` 與 `admin.js` 的 sitemap 清單。
 
+### 首頁與視覺樣式
+
+- 首頁「近期第一作者論文」由 `publications` 自動挑選：第一作者、期刊論文、有 DOI，最多 5 篇，不含已放在「代表研究」的那一篇。
+- 首頁「代表研究」的文字和森林圖寫在 `index.html`，數字取自論文 Figure 3。要換成另一篇論文時，需要手動改這一段。
+- 首頁精選（Highlights）有中文欄位 `metaZh`、`titleZh`、`descriptionZh`；沒填就顯示英文。連結的中文名稱是 `labelZh`，日期是 `dateLabelZh`。
+- 文章標題寫成「系列名 編號 | 標題」時，系列名會自動放在標題上方。文章有三個以上的 H2 時會自動產生目錄。
+- 顏色、字型、欄寬都定義在 `styles.css` 最上面的 Tokens。
+- 改了 `styles.css`、`script.js` 或 `site-config.js` 之後，要把所有頁面裡的 `?v=...` 換成新的字串，訪客才不會看到舊的快取。
+- 分享到 LINE、Facebook 的預設縮圖是 `assets/share-card.jpg`（1200×630）。
+
 ### 草稿與發布
 
 - `draft`：不會出現在 Blog 列表，也不會進 sitemap。
